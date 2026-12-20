@@ -1,0 +1,115 @@
+{
+  "id": "power-user-tweaks",
+  "name": "Power User Tweaks",
+  "version": "1.0.0",
+  "versionCode": 1,
+  "author": "GrimXer0",
+  "description": "Developer & Shizuku power tools: Show Taps, Private DNS, Freeze/Unfreeze Apps, Force-Stop App, and Set Default Launcher.",
+  "category": "System",
+  "capabilities": ["SHIZUKU"],
+  "actions": [
+    {
+      "id": "show_taps",
+      "label": "Show Taps",
+      "description": "Show or hide visual touch indicators (1 = On, 0 = Off)",
+      "executionType": "SHELL",
+      "params": [
+        {
+          "key": "enabled",
+          "label": "State (1 = On, 0 = Off)",
+          "type": "SELECT",
+          "defaultValue": "1",
+          "options": ["1", "0"]
+        }
+      ],
+      "shellCommand": "settings put system show_touches {{enabled}}"
+    },
+    {
+      "id": "private_dns",
+      "label": "Set Private DNS",
+      "description": "Switch Private DNS mode (off, opportunistic, hostname)",
+      "executionType": "SHELL",
+      "params": [
+        {
+          "key": "mode",
+          "label": "Mode",
+          "type": "SELECT",
+          "defaultValue": "hostname",
+          "options": ["off", "opportunistic", "hostname"]
+        },
+        {
+          "key": "host",
+          "label": "DNS Hostname (for hostname mode)",
+          "type": "TEXT",
+          "defaultValue": "dns.quad9.net",
+          "placeholder": "dns.adguard-dns.com"
+        }
+      ],
+      "shellCommand": "settings put global private_dns_mode {{mode}} && settings put global private_dns_specifier {{host}}"
+    },
+    {
+      "id": "freeze_app",
+      "label": "Freeze App",
+      "description": "Disable an app package until unfrozen",
+      "executionType": "SHELL",
+      "params": [
+        {
+          "key": "pkg",
+          "label": "Package Name",
+          "type": "TEXT",
+          "defaultValue": "",
+          "placeholder": "com.example.app"
+        }
+      ],
+      "shellCommand": "pm disable-user --user 0 {{pkg}}"
+    },
+    {
+      "id": "unfreeze_app",
+      "label": "Unfreeze App",
+      "description": "Re-enable a frozen app package",
+      "executionType": "SHELL",
+      "params": [
+        {
+          "key": "pkg",
+          "label": "Package Name",
+          "type": "TEXT",
+          "defaultValue": "",
+          "placeholder": "com.example.app"
+        }
+      ],
+      "shellCommand": "pm enable {{pkg}}"
+    },
+    {
+      "id": "force_stop_app",
+      "label": "Force-Stop App",
+      "description": "Immediately force-stop a package",
+      "executionType": "SHELL",
+      "params": [
+        {
+          "key": "pkg",
+          "label": "Package Name",
+          "type": "TEXT",
+          "defaultValue": "",
+          "placeholder": "com.example.app"
+        }
+      ],
+      "shellCommand": "am force-stop {{pkg}}"
+    },
+    {
+      "id": "set_launcher",
+      "label": "Set Default Launcher",
+      "description": "Switch Android default Home launcher component",
+      "executionType": "SHELL",
+      "params": [
+        {
+          "key": "component",
+          "label": "Launcher Package or Component",
+          "type": "TEXT",
+          "defaultValue": "",
+          "placeholder": "com.teslacoilsw.launcher/.NovaLauncher"
+        }
+      ],
+      "shellCommand": "cmd package set-home-activity {{component}}"
+    }
+  ]
+}

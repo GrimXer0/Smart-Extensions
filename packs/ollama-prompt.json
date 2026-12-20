@@ -1,0 +1,51 @@
+{
+  "id": "ollama-prompt",
+  "name": "Ollama / Local LLM",
+  "version": "1.0.0",
+  "versionCode": 1,
+  "author": "GrimXer0",
+  "description": "Send prompts with Smart {{variables}} to a local Ollama server and save the reply into a variable.",
+  "category": "AI",
+  "capabilities": ["HTTP"],
+  "actions": [
+    {
+      "id": "generate",
+      "label": "Ask Ollama",
+      "description": "Run a non-streaming completion on your Ollama server",
+      "executionType": "HTTP",
+      "params": [
+        {
+          "key": "server",
+          "label": "Ollama Base URL",
+          "type": "TEXT",
+          "defaultValue": "http://192.168.1.100:11434"
+        },
+        {
+          "key": "model",
+          "label": "Model",
+          "type": "TEXT",
+          "defaultValue": "gemma3"
+        },
+        {
+          "key": "prompt",
+          "label": "Prompt (supports {{vars}})",
+          "type": "TEXT",
+          "defaultValue": "Summarize: {{notif_text}}"
+        },
+        {
+          "key": "save_var",
+          "label": "Save Reply To Variable",
+          "type": "TEXT",
+          "defaultValue": "ollama_reply"
+        }
+      ],
+      "httpMethod": "POST",
+      "httpUrl": "{{server}}/api/generate",
+      "httpHeaders": {
+        "Content-Type": "application/json"
+      },
+      "httpBody": "{\"model\":\"{{model}}\",\"prompt\":\"{{prompt}}\",\"stream\":false}",
+      "outputVarKey": "{{save_var}}"
+    }
+  ]
+}

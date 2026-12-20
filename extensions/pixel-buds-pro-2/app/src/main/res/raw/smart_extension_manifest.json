@@ -1,0 +1,133 @@
+{
+  "id": "pixel-buds-pro-2",
+  "name": "Pixel Buds Pro 2 Controller",
+  "version": "1.0.0",
+  "versionCode": 1,
+  "author": "GrimXer0",
+  "description": "Control Google Pixel Buds Pro / Pro 2 directly via Google's Maestro Bluetooth RFCOMM protocol (ported from techmandan/pixel-buds & qzed/pbpctrl): ANC / Transparency / Adaptive / Off, Conversation Detection, In-Ear Detection, Multipoint, Touch Controls, Volume EQ, Mono Audio, 5-Band EQ, and Left/Right/Case Battery variables.",
+  "category": "Hardware",
+  "capabilities": ["BLUETOOTH", "APK"],
+  "actions": [
+    {
+      "id": "set_anc",
+      "label": "Pixel Buds: Set Noise Control",
+      "description": "Switch Pixel Buds Pro / Pro 2 between ANC, Transparency (Aware), Adaptive, and Off",
+      "executionType": "NATIVE_IPC",
+      "params": [
+        {
+          "key": "mode",
+          "label": "Noise Control Mode",
+          "type": "SELECT",
+          "defaultValue": "ANC",
+          "options": ["ANC", "Transparency", "Adaptive", "Off"]
+        }
+      ]
+    },
+    {
+      "id": "conversation_detection",
+      "label": "Pixel Buds: Conversation Detection",
+      "description": "Enable or disable automatic Conversation Detection (Speech Detection)",
+      "executionType": "NATIVE_IPC",
+      "params": [
+        {
+          "key": "enabled",
+          "label": "Enable Conversation Detection",
+          "type": "BOOLEAN",
+          "defaultValue": "true"
+        }
+      ]
+    },
+    {
+      "id": "in_ear_detection",
+      "label": "Pixel Buds: In-Ear Detection",
+      "description": "Enable or disable On-Head / In-Ear Detection",
+      "executionType": "NATIVE_IPC",
+      "params": [
+        {
+          "key": "enabled",
+          "label": "Enable In-Ear Detection",
+          "type": "BOOLEAN",
+          "defaultValue": "true"
+        }
+      ]
+    },
+    {
+      "id": "multipoint",
+      "label": "Pixel Buds: Multipoint",
+      "description": "Enable or disable Bluetooth Multipoint switching",
+      "executionType": "NATIVE_IPC",
+      "params": [
+        {
+          "key": "enabled",
+          "label": "Enable Multipoint",
+          "type": "BOOLEAN",
+          "defaultValue": "true"
+        }
+      ]
+    },
+    {
+      "id": "touch_controls",
+      "label": "Pixel Buds: Touch Controls",
+      "description": "Enable or disable earbud tap & swipe gestures",
+      "executionType": "NATIVE_IPC",
+      "params": [
+        {
+          "key": "enabled",
+          "label": "Enable Touch Controls",
+          "type": "BOOLEAN",
+          "defaultValue": "true"
+        }
+      ]
+    },
+    {
+      "id": "volume_eq",
+      "label": "Pixel Buds: Volume EQ",
+      "description": "Enable or disable adaptive Volume EQ",
+      "executionType": "NATIVE_IPC",
+      "params": [
+        {
+          "key": "enabled",
+          "label": "Enable Volume EQ",
+          "type": "BOOLEAN",
+          "defaultValue": "true"
+        }
+      ]
+    },
+    {
+      "id": "mono_audio",
+      "label": "Pixel Buds: Mono Audio",
+      "description": "Sum stereo output to mono on earbuds",
+      "executionType": "NATIVE_IPC",
+      "params": [
+        {
+          "key": "enabled",
+          "label": "Enable Mono Audio",
+          "type": "BOOLEAN",
+          "defaultValue": "false"
+        }
+      ]
+    },
+    {
+      "id": "set_eq_preset",
+      "label": "Pixel Buds: Set EQ Preset",
+      "description": "Apply a 5-band Equalizer preset to Pixel Buds Pro / Pro 2",
+      "executionType": "NATIVE_IPC",
+      "params": [
+        {
+          "key": "preset",
+          "label": "EQ Preset",
+          "type": "SELECT",
+          "defaultValue": "Balanced",
+          "options": ["Balanced", "Heavy Bass", "Light Bass", "Clarity", "Vocal Boost", "Last Heavy"]
+        }
+      ]
+    },
+    {
+      "id": "read_status",
+      "label": "Pixel Buds: Read Battery & ANC",
+      "description": "Reads Left, Right, Case battery % and current ANC mode into {{buds_left_battery}}, {{buds_right_battery}}, {{buds_case_battery}}, and {{buds_anc_mode}}",
+      "executionType": "NATIVE_IPC",
+      "params": []
+    }
+  ]
+}

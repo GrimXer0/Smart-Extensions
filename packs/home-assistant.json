@@ -1,0 +1,101 @@
+{
+  "id": "home-assistant",
+  "name": "Home Assistant",
+  "version": "1.0.0",
+  "versionCode": 1,
+  "author": "GrimXer0",
+  "description": "Control Home Assistant entities, fire webhooks, and read sensor states into Smart variables.",
+  "category": "Smart Home",
+  "capabilities": ["HTTP"],
+  "actions": [
+    {
+      "id": "call_service",
+      "label": "Call HA Service",
+      "description": "Invoke any Home Assistant domain/service (e.g. light/turn_on)",
+      "executionType": "HTTP",
+      "params": [
+        {
+          "key": "base_url",
+          "label": "Home Assistant URL",
+          "type": "TEXT",
+          "defaultValue": "http://homeassistant.local:8123",
+          "placeholder": "https://ha.example.com"
+        },
+        {
+          "key": "token",
+          "label": "Long-Lived Access Token",
+          "type": "TEXT",
+          "defaultValue": "",
+          "placeholder": "eyJ..."
+        },
+        {
+          "key": "domain",
+          "label": "Domain",
+          "type": "TEXT",
+          "defaultValue": "light",
+          "placeholder": "light, switch, scene, script"
+        },
+        {
+          "key": "service",
+          "label": "Service",
+          "type": "TEXT",
+          "defaultValue": "toggle",
+          "placeholder": "turn_on, turn_off, toggle"
+        },
+        {
+          "key": "entity_id",
+          "label": "Entity ID",
+          "type": "TEXT",
+          "defaultValue": "",
+          "placeholder": "light.living_room"
+        }
+      ],
+      "httpMethod": "POST",
+      "httpUrl": "{{base_url}}/api/services/{{domain}}/{{service}}",
+      "httpHeaders": {
+        "Authorization": "Bearer {{token}}",
+        "Content-Type": "application/json"
+      },
+      "httpBody": "{\"entity_id\":\"{{entity_id}}\"}"
+    },
+    {
+      "id": "get_state",
+      "label": "Read HA Entity State",
+      "description": "Fetch an entity state JSON into a Smart variable",
+      "executionType": "HTTP",
+      "params": [
+        {
+          "key": "base_url",
+          "label": "Home Assistant URL",
+          "type": "TEXT",
+          "defaultValue": "http://homeassistant.local:8123"
+        },
+        {
+          "key": "token",
+          "label": "Long-Lived Access Token",
+          "type": "TEXT",
+          "defaultValue": ""
+        },
+        {
+          "key": "entity_id",
+          "label": "Entity ID",
+          "type": "TEXT",
+          "defaultValue": "",
+          "placeholder": "sensor.living_room_temperature"
+        },
+        {
+          "key": "save_var",
+          "label": "Save To Variable",
+          "type": "TEXT",
+          "defaultValue": "ha_state"
+        }
+      ],
+      "httpMethod": "GET",
+      "httpUrl": "{{base_url}}/api/states/{{entity_id}}",
+      "httpHeaders": {
+        "Authorization": "Bearer {{token}}"
+      },
+      "outputVarKey": "{{save_var}}"
+    }
+  ]
+}

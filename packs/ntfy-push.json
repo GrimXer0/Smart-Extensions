@@ -1,0 +1,60 @@
+{
+  "id": "ntfy-push",
+  "name": "ntfy Push Alerts",
+  "version": "1.0.0",
+  "versionCode": 1,
+  "author": "GrimXer0",
+  "description": "Send instant push notifications to ntfy.sh or your own self-hosted ntfy server.",
+  "category": "Messaging",
+  "capabilities": ["HTTP"],
+  "actions": [
+    {
+      "id": "publish",
+      "label": "Send ntfy Notification",
+      "description": "Publish a message to an ntfy topic",
+      "executionType": "HTTP",
+      "params": [
+        {
+          "key": "server",
+          "label": "Server URL",
+          "type": "TEXT",
+          "defaultValue": "https://ntfy.sh"
+        },
+        {
+          "key": "topic",
+          "label": "Topic",
+          "type": "TEXT",
+          "defaultValue": "",
+          "placeholder": "my-smart-alerts"
+        },
+        {
+          "key": "title",
+          "label": "Title",
+          "type": "TEXT",
+          "defaultValue": "Smart Alert"
+        },
+        {
+          "key": "message",
+          "label": "Message (supports {{vars}})",
+          "type": "TEXT",
+          "defaultValue": "Triggered at {{time}}"
+        },
+        {
+          "key": "priority",
+          "label": "Priority",
+          "type": "SELECT",
+          "defaultValue": "default",
+          "options": ["min", "low", "default", "high", "urgent"]
+        }
+      ],
+      "httpMethod": "POST",
+      "httpUrl": "{{server}}/{{topic}}",
+      "httpHeaders": {
+        "Title": "{{title}}",
+        "Priority": "{{priority}}",
+        "Content-Type": "text/plain"
+      },
+      "httpBody": "{{message}}"
+    }
+  ]
+}

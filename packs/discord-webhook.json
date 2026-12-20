@@ -1,0 +1,45 @@
+{
+  "id": "discord-webhook",
+  "name": "Discord Webhook",
+  "version": "1.0.0",
+  "versionCode": 1,
+  "author": "GrimXer0",
+  "description": "Post messages and automation alerts straight to any Discord channel via webhook.",
+  "category": "Messaging",
+  "capabilities": ["HTTP"],
+  "actions": [
+    {
+      "id": "send_message",
+      "label": "Send Discord Message",
+      "description": "Post text (supports Smart {{variables}}) to a Discord webhook URL",
+      "executionType": "HTTP",
+      "params": [
+        {
+          "key": "webhook_url",
+          "label": "Webhook URL",
+          "type": "TEXT",
+          "defaultValue": "",
+          "placeholder": "https://discord.com/api/webhooks/..."
+        },
+        {
+          "key": "username",
+          "label": "Bot Name",
+          "type": "TEXT",
+          "defaultValue": "Smart"
+        },
+        {
+          "key": "content",
+          "label": "Message (supports {{vars}})",
+          "type": "TEXT",
+          "defaultValue": "Battery at {{battery}}%"
+        }
+      ],
+      "httpMethod": "POST",
+      "httpUrl": "{{webhook_url}}",
+      "httpHeaders": {
+        "Content-Type": "application/json"
+      },
+      "httpBody": "{\"username\":\"{{username}}\",\"content\":\"{{content}}\"}"
+    }
+  ]
+}

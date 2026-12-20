@@ -1,0 +1,97 @@
+{
+  "repoName": "Official Smart Extensions",
+  "extensions": [
+    {
+      "id": "pixel-buds-pro-2",
+      "name": "Pixel Buds Pro 2 Controller",
+      "version": "1.0.0",
+      "versionCode": 1,
+      "author": "GrimXer0",
+      "description": "Control Pixel Buds Pro / Pro 2 via Google's Maestro Bluetooth RFCOMM protocol (ported from techmandan/pixel-buds & qzed/pbpctrl): ANC / Transparency / Adaptive / Off, Conversation Detection, In-Ear Detection, Multipoint, Touch Controls, Volume EQ, Mono Audio, 5-Band EQ, and Left/Right/Case Battery variables.",
+      "category": "Hardware",
+      "kind": "NATIVE_APK",
+      "packageName": "com.diy.automations.ext.pixelbuds",
+      "downloadUrl": "https://github.com/GrimXer0/Smart-Extensions/releases/download/v1.0.0/smart-ext-pixel-buds-pro-2.apk",
+      "sha256": "ba5da603dcb18e9674d25f680b83ca3a05ea0b522cc4faefc8cca3db40578323",
+      "capabilities": ["BLUETOOTH", "APK"]
+    },
+    {
+      "id": "pixel-tweaks",
+      "name": "Pixel Tweaks Pack",
+      "version": "1.0.0",
+      "versionCode": 1,
+      "author": "GrimXer0",
+      "description": "Pixel-specific display & charging tweaks: Comfort View (Pixel 10/11+), Refresh Rate, Animation Scale, and Stay Awake While Charging.",
+      "category": "Hardware",
+      "kind": "JSON_PACK",
+      "downloadUrl": "https://raw.githubusercontent.com/GrimXer0/Smart-Extensions/main/packs/pixel-tweaks.json",
+      "sha256": "bc5b5ca281343557d578f17da92f24f26da22b9752ecb2c4b6acce104cebad00",
+      "capabilities": ["SHIZUKU"]
+    },
+    {
+      "id": "power-user-tweaks",
+      "name": "Power User Tweaks",
+      "version": "1.0.0",
+      "versionCode": 1,
+      "author": "GrimXer0",
+      "description": "Developer & Shizuku power tools: Show Taps, Private DNS, Freeze/Unfreeze Apps, Force-Stop App, and Set Default Launcher.",
+      "category": "System",
+      "kind": "JSON_PACK",
+      "downloadUrl": "https://raw.githubusercontent.com/GrimXer0/Smart-Extensions/main/packs/power-user-tweaks.json",
+      "sha256": "92ee724c7e491a145f1b17f12c655c4d9984c9f2ebd61593d138b57d1e42c1f4",
+      "capabilities": ["SHIZUKU"]
+    },
+    {
+      "id": "home-assistant",
+      "name": "Home Assistant",
+      "version": "1.0.0",
+      "versionCode": 1,
+      "author": "GrimXer0",
+      "description": "Call any Home Assistant service (lights, scenes, scripts) and read entity states into Smart variables.",
+      "category": "Smart Home",
+      "kind": "JSON_PACK",
+      "downloadUrl": "https://raw.githubusercontent.com/GrimXer0/Smart-Extensions/main/packs/home-assistant.json",
+      "sha256": "647e03fd036ca887cf6a4d1275ed2c9bc6fa48a13b9a0fee586d0c903a5ed733",
+      "capabilities": ["HTTP"]
+    },
+    {
+      "id": "discord-webhook",
+      "name": "Discord Webhook",
+      "version": "1.0.0",
+      "versionCode": 1,
+      "author": "GrimXer0",
+      "description": "Send rich messages & automation alerts straight to any Discord channel via webhook.",
+      "category": "Messaging",
+      "kind": "JSON_PACK",
+      "downloadUrl": "https://raw.githubusercontent.com/GrimXer0/Smart-Extensions/main/packs/discord-webhook.json",
+      "sha256": "091a95cbd147f558ee9474ec1c3520200695bfd050ce6c3aa6d6ad76498e0f15",
+      "capabilities": ["HTTP"]
+    },
+    {
+      "id": "ntfy-push",
+      "name": "ntfy Push Alerts",
+      "version": "1.0.0",
+      "versionCode": 1,
+      "author": "GrimXer0",
+      "description": "Send instant push notifications to ntfy.sh or any self-hosted ntfy server.",
+      "category": "Messaging",
+      "kind": "JSON_PACK",
+      "downloadUrl": "https://raw.githubusercontent.com/GrimXer0/Smart-Extensions/main/packs/ntfy-push.json",
+      "sha256": "e79d90edb61d63cc6e548b0608dd90b199f95cdb1449ca98f2142d73ddd4c6db",
+      "capabilities": ["HTTP"]
+    },
+    {
+      "id": "ollama-prompt",
+      "name": "Ollama / Local LLM",
+      "version": "1.0.0",
+      "versionCode": 1,
+      "author": "GrimXer0",
+      "description": "Prompt a local Ollama server with Smart {{variables}} and save the reply into a variable.",
+      "category": "AI",
+      "kind": "JSON_PACK",
+      "downloadUrl": "https://raw.githubusercontent.com/GrimXer0/Smart-Extensions/main/packs/ollama-prompt.json",
+      "sha256": "014575bc3ef4b920a7c30f025c27dfcfe34b1ed538147893eb5a21cb184ba9a5",
+      "capabilities": ["HTTP"]
+    }
+  ]
+}
