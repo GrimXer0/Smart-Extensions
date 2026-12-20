@@ -1,17 +1,19 @@
 {
   "id": "ollama-prompt",
   "name": "Ollama / Local LLM",
-  "version": "1.0.0",
-  "versionCode": 1,
+  "version": "1.0.1",
+  "versionCode": 2,
   "author": "GrimXer0",
   "description": "Send prompts with Smart {{variables}} to a local Ollama server and save the reply into a variable.",
   "category": "AI",
+  "icon": "ai",
   "capabilities": ["HTTP"],
   "actions": [
     {
       "id": "generate",
       "label": "Ask Ollama",
       "description": "Run a non-streaming completion on your Ollama server",
+      "icon": "ai",
       "executionType": "HTTP",
       "params": [
         {

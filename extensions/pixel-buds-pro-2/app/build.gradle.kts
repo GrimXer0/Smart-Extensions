@@ -19,8 +19,8 @@ android {
         applicationId = "com.diy.automations.ext.pixelbuds"
         minSdk = 26
         targetSdk = 35
-        versionCode = 1
-        versionName = "1.0.0"
+        versionCode = 2
+        versionName = "1.0.1"
     }
 
     buildTypes {
@@ -44,6 +44,5 @@ android {
 dependencies {
     implementation("androidx.core:core-ktx:1.19.0")
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.11.0")
-    implementation("com.google.code.gson:gson:2.14.0")
     testImplementation("junit:junit:4.13.2")
 }

@@ -1,2 +1,2 @@
--keepattributes *Annotation*
+-keepattributes *Annotation*,Signature,InnerClasses,EnclosingMethod
 -keep class com.diy.automations.ext.pixelbuds.** { *; }

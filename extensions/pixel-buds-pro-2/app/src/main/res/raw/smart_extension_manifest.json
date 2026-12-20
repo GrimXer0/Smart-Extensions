@@ -1,17 +1,19 @@
 {
   "id": "pixel-buds-pro-2",
   "name": "Pixel Buds Pro 2 Controller",
-  "version": "1.0.0",
-  "versionCode": 1,
+  "version": "1.0.1",
+  "versionCode": 2,
   "author": "GrimXer0",
   "description": "Control Google Pixel Buds Pro / Pro 2 directly via Google's Maestro Bluetooth RFCOMM protocol (ported from techmandan/pixel-buds & qzed/pbpctrl): ANC / Transparency / Adaptive / Off, Conversation Detection, In-Ear Detection, Multipoint, Touch Controls, Volume EQ, Mono Audio, 5-Band EQ, and Left/Right/Case Battery variables.",
   "category": "Hardware",
+  "icon": "headphones",
   "capabilities": ["BLUETOOTH", "APK"],
   "actions": [
     {
       "id": "set_anc",
       "label": "Pixel Buds: Set Noise Control",
       "description": "Switch Pixel Buds Pro / Pro 2 between ANC, Transparency (Aware), Adaptive, and Off",
+      "icon": "headphones",
       "executionType": "NATIVE_IPC",
       "params": [
         {
@@ -27,6 +29,7 @@
       "id": "conversation_detection",
       "label": "Pixel Buds: Conversation Detection",
       "description": "Enable or disable automatic Conversation Detection (Speech Detection)",
+      "icon": "conversation",
       "executionType": "NATIVE_IPC",
       "params": [
         {
@@ -41,6 +44,7 @@
       "id": "in_ear_detection",
       "label": "Pixel Buds: In-Ear Detection",
       "description": "Enable or disable On-Head / In-Ear Detection",
+      "icon": "in_ear",
       "executionType": "NATIVE_IPC",
       "params": [
         {
@@ -52,9 +56,25 @@
       ]
     },
     {
+      "id": "head_gestures",
+      "label": "Pixel Buds: Head Gestures",
+      "description": "Enable or disable nod/shake Head Gestures for calls & replies (Pixel Buds Pro 2)",
+      "icon": "touch",
+      "executionType": "NATIVE_IPC",
+      "params": [
+        {
+          "key": "enabled",
+          "label": "Enable Head Gestures",
+          "type": "BOOLEAN",
+          "defaultValue": "true"
+        }
+      ]
+    },
+    {
       "id": "multipoint",
       "label": "Pixel Buds: Multipoint",
       "description": "Enable or disable Bluetooth Multipoint switching",
+      "icon": "bluetooth",
       "executionType": "NATIVE_IPC",
       "params": [
         {
@@ -69,6 +89,7 @@
       "id": "touch_controls",
       "label": "Pixel Buds: Touch Controls",
       "description": "Enable or disable earbud tap & swipe gestures",
+      "icon": "touch",
       "executionType": "NATIVE_IPC",
       "params": [
         {
@@ -83,6 +104,7 @@
       "id": "volume_eq",
       "label": "Pixel Buds: Volume EQ",
       "description": "Enable or disable adaptive Volume EQ",
+      "icon": "equalizer",
       "executionType": "NATIVE_IPC",
       "params": [
         {
@@ -97,6 +119,7 @@
       "id": "mono_audio",
       "label": "Pixel Buds: Mono Audio",
       "description": "Sum stereo output to mono on earbuds",
+      "icon": "volume",
       "executionType": "NATIVE_IPC",
       "params": [
         {
@@ -111,6 +134,7 @@
       "id": "set_eq_preset",
       "label": "Pixel Buds: Set EQ Preset",
       "description": "Apply a 5-band Equalizer preset to Pixel Buds Pro / Pro 2",
+      "icon": "equalizer",
       "executionType": "NATIVE_IPC",
       "params": [
         {
@@ -126,6 +150,7 @@
       "id": "read_status",
       "label": "Pixel Buds: Read Battery & ANC",
       "description": "Reads Left, Right, Case battery % and current ANC mode into {{buds_left_battery}}, {{buds_right_battery}}, {{buds_case_battery}}, and {{buds_anc_mode}}",
+      "icon": "battery",
       "executionType": "NATIVE_IPC",
       "params": []
     }

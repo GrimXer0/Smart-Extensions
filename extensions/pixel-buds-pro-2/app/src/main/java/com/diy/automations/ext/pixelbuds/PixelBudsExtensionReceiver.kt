@@ -5,17 +5,30 @@ import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import android.os.Bundle
-import com.google.gson.Gson
-import com.google.gson.reflect.TypeToken
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.launch
+import org.json.JSONObject
 
 class PixelBudsExtensionReceiver : BroadcastReceiver() {
     companion object {
         private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
-        private val gson = Gson()
+
+        /** Parses flat JSON object into Map<String, String> without reflection (100% R8-safe). */
+        internal fun parseParamsJson(raw: String): Map<String, String> {
+            if (raw.isBlank()) return emptyMap()
+            return runCatching {
+                val obj = JSONObject(raw)
+                val out = LinkedHashMap<String, String>()
+                val keys = obj.keys()
+                while (keys.hasNext()) {
+                    val k = keys.next()
+                    out[k] = obj.optString(k, "")
+                }
+                out
+            }.getOrDefault(emptyMap())
+        }
     }
 
     override fun onReceive(context: Context, intent: Intent?) {
@@ -26,23 +39,16 @@ class PixelBudsExtensionReceiver : BroadcastReceiver() {
 
         scope.launch {
             try {
-                val params: Map<String, String> = runCatching {
-                    val t = object : TypeToken<Map<String, String>>() {}.type
-                    gson.fromJson<Map<String, String>>(paramsJson, t).orEmpty()
-                }.getOrDefault(emptyMap())
-
+                if (!MaestroProtocol.hasBluetoothPermission(context)) {
+                    error("Bluetooth permission not granted. Open 'Smart · Pixel Buds Pro 2' and tap 'Grant Bluetooth Permission'.")
+                }
+                val params = parseParamsJson(paramsJson)
                 val varsBundle = Bundle()
+
                 when (actionId) {
                     "set_anc" -> {
-                        val modeStr = params["mode"] ?: "ANC"
-                        val ancVal = when (modeStr.lowercase()) {
-                            "off" -> 1
-                            "anc", "active", "noise cancellation" -> 2
-                            "transparency", "aware" -> 3
-                            "adaptive" -> 4
-                            else -> 2
-                        }
-                        MaestroProtocol.writeSetting(context, MaestroProtocol.buildWriteVarintSetting(13, ancVal))
+                        val modeStr = params["mode"].orEmpty().ifBlank { "ANC" }
+                        MaestroProtocol.setAncMode(context, modeStr)
                         varsBundle.putString("buds_anc_mode", modeStr)
                     }
 
@@ -54,6 +60,11 @@ class PixelBudsExtensionReceiver : BroadcastReceiver() {
                     "in_ear_detection" -> {
                         val enabled = params["enabled"].equals("true", ignoreCase = true)
                         MaestroProtocol.writeSetting(context, MaestroProtocol.buildWriteBoolSetting(2, enabled))
+                    }
+
+                    "head_gestures" -> {
+                        val enabled = params["enabled"].equals("true", ignoreCase = true)
+                        MaestroProtocol.writeSetting(context, MaestroProtocol.buildWriteVarintSetting(29, if (enabled) 2 else 1))
                     }
 
                     "multipoint" -> {
@@ -77,7 +88,7 @@ class PixelBudsExtensionReceiver : BroadcastReceiver() {
                     }
 
                     "set_eq_preset" -> {
-                        val preset = params["preset"] ?: "Balanced"
+                        val preset = params["preset"].orEmpty().ifBlank { "Balanced" }
                         MaestroProtocol.writeSetting(context, MaestroProtocol.buildWriteEqPreset(preset))
                     }
 
