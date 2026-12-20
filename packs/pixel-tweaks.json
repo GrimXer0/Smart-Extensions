@@ -1,30 +1,143 @@
 {
   "id": "pixel-tweaks",
   "name": "Pixel Tweaks Pack",
-  "version": "1.0.1",
-  "versionCode": 2,
+  "version": "1.0.2",
+  "versionCode": 3,
   "author": "GrimXer0",
-  "description": "Strictly Pixel-specific toggles: Comfort View (Pixel 10/11+), Flip to Shhh, Screen Attention, and Adaptive Touch / Screen Protector Mode.",
+  "description": "Pixel-exclusive controls: Charging Optimization (Adaptive / 80% Limit), Comfort View (Pixel 10+), Quick Tap (toggle, action & sensitivity), Lock Screen Clock Styles, Double-Line Clock, Flip to Shhh, Screen Attention, Screen Protector Mode, Adaptive Connectivity, Adaptive Tone, Color Profile, Live Caption, Flip Camera Gesture, Glanceable Hub, and Now Playing History.",
   "category": "Hardware",
   "icon": "comfort_view",
   "capabilities": ["SHIZUKU"],
   "actions": [
     {
+      "id": "charging_mode",
+      "label": "Pixel Charging Optimization",
+      "description": "Switch Pixel charging optimization between Adaptive Charging, Limit to 80%, or Off",
+      "icon": "charging",
+      "executionType": "SHELL",
+      "params": [
+        {
+          "key": "mode",
+          "label": "Charging Mode",
+          "type": "SELECT",
+          "defaultValue": "Adaptive",
+          "options": ["Adaptive", "Limit 80%", "Off"]
+        }
+      ],
+      "shellCommand": "if [ \"{{mode}}\" = \"Limit 80%\" ]; then settings put secure charge_optimization_mode 1 && settings put secure adaptive_charging_enabled 0; elif [ \"{{mode}}\" = \"Adaptive\" ]; then settings put secure charge_optimization_mode 0 && settings put secure adaptive_charging_enabled 1; else settings put secure charge_optimization_mode 0 && settings put secure adaptive_charging_enabled 0; fi"
+    },
+    {
       "id": "comfort_view",
       "label": "Comfort View (Pixel 10+)",
-      "description": "Toggle Pixel 10/11+ Comfort View via secure/system settings",
+      "description": "Toggle Pixel 10/11+ Comfort View eye-comfort display mode",
       "icon": "comfort_view",
       "executionType": "SHELL",
       "params": [
         {
           "key": "state",
-          "label": "Mode (1 = On, 0 = Off)",
+          "label": "State",
           "type": "SELECT",
-          "defaultValue": "1",
-          "options": ["1", "0"]
+          "defaultValue": "On",
+          "options": ["On", "Off"]
         }
       ],
-      "shellCommand": "settings put system cv_enabled {{state}} && settings put secure comfort_view_enabled {{state}}"
+      "shellCommand": "v=0; [ \"{{state}}\" = \"On\" -o \"{{state}}\" = \"1\" ] && v=1; settings put system cv_enabled $v && settings put secure comfort_view_enabled $v"
+    },
+    {
+      "id": "quick_tap",
+      "label": "Quick Tap (Back Tap)",
+      "description": "Enable or disable Pixel's double-tap-on-back gesture (Columbus)",
+      "icon": "touch",
+      "executionType": "SHELL",
+      "params": [
+        {
+          "key": "state",
+          "label": "State",
+          "type": "SELECT",
+          "defaultValue": "On",
+          "options": ["On", "Off"]
+        }
+      ],
+      "shellCommand": "v=0; [ \"{{state}}\" = \"On\" -o \"{{state}}\" = \"1\" ] && v=1; settings put secure columbus_enabled $v"
+    },
+    {
+      "id": "quick_tap_action",
+      "label": "Set Quick Tap Action",
+      "description": "Change what double-tapping the back of your Pixel triggers",
+      "icon": "bolt",
+      "executionType": "SHELL",
+      "params": [
+        {
+          "key": "action",
+          "label": "Quick Tap Action",
+          "type": "SELECT",
+          "defaultValue": "flashlight",
+          "options": ["screenshot", "flashlight", "assistant", "play_pause", "notifications", "overview"]
+        }
+      ],
+      "shellCommand": "settings put secure columbus_enabled 1 && settings put secure columbus_action {{action}}"
+    },
+    {
+      "id": "quick_tap_stronger",
+      "label": "Quick Tap Stronger Taps",
+      "description": "Require firmer taps to trigger Pixel Quick Tap (reduces accidental triggers)",
+      "icon": "touch",
+      "executionType": "SHELL",
+      "params": [
+        {
+          "key": "state",
+          "label": "Require Stronger Taps",
+          "type": "SELECT",
+          "defaultValue": "On",
+          "options": ["On", "Off"]
+        }
+      ],
+      "shellCommand": "v=0; [ \"{{state}}\" = \"On\" -o \"{{state}}\" = \"1\" ] && v=1; settings put secure columbus_low_sensitivity $v"
+    },
+    {
+      "id": "lock_screen_clock",
+      "label": "Pixel Lock Screen Clock Style",
+      "description": "Switch Pixel's custom lock screen clock face",
+      "icon": "display",
+      "executionType": "SHELL",
+      "params": [
+        {
+          "key": "style",
+          "label": "Clock Style",
+          "type": "SELECT",
+          "defaultValue": "DEFAULT",
+          "options": [
+            "DEFAULT",
+            "DIGITAL_CLOCK_FLEX",
+            "DIGITAL_CLOCK_WEATHER",
+            "DIGITAL_CLOCK_METRO",
+            "DIGITAL_CLOCK_GROWTH",
+            "DIGITAL_CLOCK_NUMBEROVERLAP",
+            "DIGITAL_CLOCK_CALLIGRAPHY",
+            "DIGITAL_CLOCK_INFLATE",
+            "DIGITAL_CLOCK_HANDWRITTEN",
+            "ANALOG_CLOCK_BIGNUM"
+          ]
+        }
+      ],
+      "shellCommand": "if [ \"{{style}}\" = \"DEFAULT\" ]; then settings delete secure lock_screen_custom_clock_face; else settings put secure lock_screen_custom_clock_face '{\"clockId\":\"{{style}}\"}'; fi"
+    },
+    {
+      "id": "double_line_clock",
+      "label": "Double-Line Lock Screen Clock",
+      "description": "Toggle Pixel's large stacked two-line lock screen clock",
+      "icon": "display",
+      "executionType": "SHELL",
+      "params": [
+        {
+          "key": "state",
+          "label": "State",
+          "type": "SELECT",
+          "defaultValue": "On",
+          "options": ["On", "Off"]
+        }
+      ],
+      "shellCommand": "v=0; [ \"{{state}}\" = \"On\" -o \"{{state}}\" = \"1\" ] && v=1; settings put secure lockscreen_use_double_line_clock $v"
     },
     {
       "id": "flip_to_shhh",
@@ -35,30 +148,30 @@
       "params": [
         {
           "key": "state",
-          "label": "State (1 = On, 0 = Off)",
+          "label": "State",
           "type": "SELECT",
-          "defaultValue": "1",
-          "options": ["1", "0"]
+          "defaultValue": "On",
+          "options": ["On", "Off"]
         }
       ],
-      "shellCommand": "settings put secure silence_gesture {{state}}"
+      "shellCommand": "v=0; [ \"{{state}}\" = \"On\" -o \"{{state}}\" = \"1\" ] && v=1; settings put secure silence_gesture $v"
     },
     {
       "id": "screen_attention",
       "label": "Screen Attention",
-      "description": "Keep Pixel screen on while looking at it (adaptive_sleep)",
+      "description": "Keep Pixel screen awake while you're looking at it",
       "icon": "display",
       "executionType": "SHELL",
       "params": [
         {
           "key": "state",
-          "label": "State (1 = On, 0 = Off)",
+          "label": "State",
           "type": "SELECT",
-          "defaultValue": "1",
-          "options": ["1", "0"]
+          "defaultValue": "On",
+          "options": ["On", "Off"]
         }
       ],
-      "shellCommand": "settings put secure adaptive_sleep {{state}}"
+      "shellCommand": "v=0; [ \"{{state}}\" = \"On\" -o \"{{state}}\" = \"1\" ] && v=1; settings put secure adaptive_sleep $v"
     },
     {
       "id": "screen_protector_mode",
@@ -69,13 +182,124 @@
       "params": [
         {
           "key": "state",
-          "label": "State (1 = On, 0 = Off)",
+          "label": "State",
           "type": "SELECT",
-          "defaultValue": "1",
-          "options": ["1", "0"]
+          "defaultValue": "On",
+          "options": ["On", "Off"]
         }
       ],
-      "shellCommand": "settings put secure touch_sensitivity_enabled {{state}}"
+      "shellCommand": "v=0; [ \"{{state}}\" = \"On\" -o \"{{state}}\" = \"1\" ] && v=1; settings put secure touch_sensitivity_enabled $v"
+    },
+    {
+      "id": "adaptive_connectivity",
+      "label": "Adaptive Connectivity",
+      "description": "Toggle Pixel Adaptive Connectivity (smart 5G/LTE/Wi-Fi battery optimization)",
+      "icon": "wifi",
+      "executionType": "SHELL",
+      "params": [
+        {
+          "key": "state",
+          "label": "State",
+          "type": "SELECT",
+          "defaultValue": "On",
+          "options": ["On", "Off"]
+        }
+      ],
+      "shellCommand": "v=0; [ \"{{state}}\" = \"On\" -o \"{{state}}\" = \"1\" ] && v=1; settings put secure adaptive_connectivity_enabled $v"
+    },
+    {
+      "id": "adaptive_tone",
+      "label": "Adaptive Tone (Ambient EQ)",
+      "description": "Automatically adapt display white balance to ambient lighting",
+      "icon": "display",
+      "executionType": "SHELL",
+      "params": [
+        {
+          "key": "state",
+          "label": "State",
+          "type": "SELECT",
+          "defaultValue": "On",
+          "options": ["On", "Off"]
+        }
+      ],
+      "shellCommand": "v=0; [ \"{{state}}\" = \"On\" -o \"{{state}}\" = \"1\" ] && v=1; settings put secure display_white_balance_enabled $v"
+    },
+    {
+      "id": "display_color_mode",
+      "label": "Pixel Display Color Profile",
+      "description": "Switch Pixel screen color profile between Adaptive and Natural",
+      "icon": "display",
+      "executionType": "SHELL",
+      "params": [
+        {
+          "key": "mode",
+          "label": "Color Profile",
+          "type": "SELECT",
+          "defaultValue": "Adaptive",
+          "options": ["Adaptive", "Natural"]
+        }
+      ],
+      "shellCommand": "if [ \"{{mode}}\" = \"Natural\" ]; then settings put system display_color_mode 0; else settings put system display_color_mode 3; fi"
+    },
+    {
+      "id": "live_caption",
+      "label": "Live Caption",
+      "description": "Toggle Pixel on-device Live Caption for media & speech",
+      "icon": "conversation",
+      "executionType": "SHELL",
+      "params": [
+        {
+          "key": "state",
+          "label": "State",
+          "type": "SELECT",
+          "defaultValue": "On",
+          "options": ["On", "Off"]
+        }
+      ],
+      "shellCommand": "v=0; [ \"{{state}}\" = \"On\" -o \"{{state}}\" = \"1\" ] && v=1; settings put secure odi_captions_enabled $v"
+    },
+    {
+      "id": "camera_double_twist",
+      "label": "Flip Camera Double-Twist",
+      "description": "Toggle Pixel double-twist wrist gesture to flip front/rear camera",
+      "icon": "camera",
+      "executionType": "SHELL",
+      "params": [
+        {
+          "key": "state",
+          "label": "State",
+          "type": "SELECT",
+          "defaultValue": "On",
+          "options": ["On", "Off"]
+        }
+      ],
+      "shellCommand": "v=0; [ \"{{state}}\" = \"On\" -o \"{{state}}\" = \"1\" ] && v=1; settings put secure camera_double_twist_to_flip_enabled $v"
+    },
+    {
+      "id": "glanceable_hub",
+      "label": "Glanceable Hub (Lock Screen Widgets)",
+      "description": "Enable or disable Pixel Hub Mode / Lock Screen Widgets",
+      "icon": "apps",
+      "executionType": "SHELL",
+      "params": [
+        {
+          "key": "state",
+          "label": "State",
+          "type": "SELECT",
+          "defaultValue": "On",
+          "options": ["On", "Off"]
+        }
+      ],
+      "shellCommand": "v=0; [ \"{{state}}\" = \"On\" -o \"{{state}}\" = \"1\" ] && v=1; settings put secure glanceable_hub_enabled $v"
+    },
+    {
+      "id": "open_now_playing_history",
+      "label": "Open Now Playing History",
+      "description": "Launch Pixel's Now Playing ambient song recognition history",
+      "icon": "music",
+      "executionType": "SHELL",
+      "params": [],
+      "shellCommand": "am start -a com.google.intelligence.sense.NOW_PLAYING_HISTORY || am start -n com.google.android.as/com.google.intelligence.sense.ambientmusic.history.HistoryActivity || am start -n com.google.intelligence.sense/com.google.intelligence.sense.ambientmusic.history.HistoryActivity"
     }
   ]
 }
