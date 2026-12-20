@@ -490,6 +490,26 @@ object MaestroProtocol {
         else -> 2
     }
 
+    private const val PREFS_TRANSPORT = "pbp_transport_prefs"
+    private const val KEY_PREFERRED_TRANSPORT = "preferred_transport"
+
+    fun getPreferredTransport(context: Context): String? =
+        runCatching {
+            context.applicationContext
+                .getSharedPreferences(PREFS_TRANSPORT, Context.MODE_PRIVATE)
+                .getString(KEY_PREFERRED_TRANSPORT, null)
+        }.getOrNull()
+
+    private fun savePreferredTransport(context: Context, transport: String) {
+        runCatching {
+            context.applicationContext
+                .getSharedPreferences(PREFS_TRANSPORT, Context.MODE_PRIVATE)
+                .edit()
+                .putString(KEY_PREFERRED_TRANSPORT, transport)
+                .apply()
+        }
+    }
+
     // --- Permissions & Bluetooth Device Discovery ---
 
     fun hasBluetoothPermission(context: Context): Boolean {
@@ -603,16 +623,16 @@ object MaestroProtocol {
         }
 
         // 1. Authenticated/encrypted RFCOMM via SDP UUID (expected by Pixel Buds Pro 2)
-        tryOpen("secure-sdp", 2800L) { dev.createRfcommSocketToServiceRecord(uuid) }
+        tryOpen("secure-sdp", 2200L) { dev.createRfcommSocketToServiceRecord(uuid) }
             ?.let { return it to "secure-sdp" }
 
         // 2. Insecure RFCOMM via SDP UUID
-        tryOpen("insecure-sdp", 2200L) { dev.createInsecureRfcommSocketToServiceRecord(uuid) }
+        tryOpen("insecure-sdp", 1600L) { dev.createInsecureRfcommSocketToServiceRecord(uuid) }
             ?.let { return it to "insecure-sdp" }
 
         // 3. Direct channel fallback (in case Android SDP cache lacks the vendor UUID)
         if (fallbackChannel > 0) {
-            tryOpen("secure-ch$fallbackChannel", 2000L) {
+            tryOpen("secure-ch$fallbackChannel", 1500L) {
                 val m = dev.javaClass.getMethod("createRfcommSocket", Int::class.javaPrimitiveType)
                 m.invoke(dev, fallbackChannel) as BluetoothSocket
             }?.let { return it to "secure-ch$fallbackChannel" }
@@ -916,17 +936,38 @@ object MaestroProtocol {
     }
 
     /**
-     * Sets Noise Control mode using Maestro first, automatically falling back to Fast Pair
-     * Message Stream (DLCI 0x04) if Maestro is busy or rejects the command.
+     * Sets Noise Control mode using the last known working transport first (or Maestro first on
+     * cold start), automatically falling back to the alternate transport if busy or rejected.
      */
     fun setAncMode(
         context: Context,
         modeStr: String,
         trace: MutableList<String> = mutableListOf(),
     ): String {
+        val preferFastPair = getPreferredTransport(context) == "FastPair"
+        if (preferFastPair) {
+            val fpErr = try {
+                setAncFastPair(context, modeStr, trace)
+                savePreferredTransport(context, "FastPair")
+                return "Fast Pair"
+            } catch (e: Exception) {
+                trace.add("Fast Pair ANC failed (${e.message}); trying Maestro…")
+                e
+            }
+            return try {
+                val ancVal = maestroAncEnumForMode(modeStr)
+                writeSetting(context, buildWriteVarintSetting(13, ancVal), trace)
+                savePreferredTransport(context, "Maestro")
+                "Maestro"
+            } catch (maestroErr: Exception) {
+                error("ANC failed on both Fast Pair (${fpErr.message}) and Maestro (${maestroErr.message})")
+            }
+        }
+
         val maestroErr = try {
             val ancVal = maestroAncEnumForMode(modeStr)
             writeSetting(context, buildWriteVarintSetting(13, ancVal), trace)
+            savePreferredTransport(context, "Maestro")
             return "Maestro"
         } catch (e: Exception) {
             trace.add("Maestro ANC failed (${e.message}); trying Fast Pair Message Stream…")
@@ -935,6 +976,7 @@ object MaestroProtocol {
 
         return try {
             setAncFastPair(context, modeStr, trace)
+            savePreferredTransport(context, "FastPair")
             "Fast Pair"
         } catch (fpErr: Exception) {
             error("ANC failed on both Maestro (${maestroErr.message}) and Fast Pair (${fpErr.message})")
@@ -990,6 +1032,16 @@ object MaestroProtocol {
         context: Context,
         trace: MutableList<String> = mutableListOf(),
     ): BudsStatus {
+        val preferFastPair = getPreferredTransport(context) == "FastPair"
+        if (preferFastPair) {
+            val fpFirst = runCatching { readStatusFastPair(context, trace) }.getOrNull()
+            if (fpFirst != null && (fpFirst.ancMode != "Unknown" || fpFirst.leftBattery >= 0 || fpFirst.rightBattery >= 0)) {
+                savePreferredTransport(context, "FastPair")
+                return fpFirst
+            }
+            trace.add("Fast Pair read incomplete; trying Maestro…")
+        }
+
         var maestroStatus: BudsStatus? = null
         var maestroErr: Exception? = null
         try {
@@ -1045,11 +1097,12 @@ object MaestroProtocol {
         }
 
         if (maestroStatus != null && maestroStatus.ancMode != "Unknown" && (maestroStatus.leftBattery >= 0 || maestroStatus.rightBattery >= 0)) {
+            savePreferredTransport(context, "Maestro")
             return maestroStatus
         }
 
         // Supplement or fallback via Fast Pair Message Stream
-        val fpStatus = runCatching { readStatusFastPair(context, trace) }.getOrNull()
+        val fpStatus = if (preferFastPair) null else runCatching { readStatusFastPair(context, trace) }.getOrNull()
         if (maestroStatus != null && fpStatus != null) {
             return maestroStatus.copy(
                 leftBattery = if (maestroStatus.leftBattery >= 0) maestroStatus.leftBattery else fpStatus.leftBattery,
@@ -1059,6 +1112,7 @@ object MaestroProtocol {
                 transport = "Maestro+FastPair",
             )
         }
+        if (fpStatus != null) savePreferredTransport(context, "FastPair")
         return maestroStatus ?: fpStatus ?: throw (maestroErr ?: IllegalStateException("Could not read Pixel Buds status"))
     }
 

@@ -20,6 +20,13 @@ class PermissionGrantActivity : Activity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
+        // When invoked purely to clear Android 15+ FLAG_STOPPED, finish silently on the first frame
+        if (intent?.getBooleanExtra("wake_only", false) == true) {
+            setResult(RESULT_OK)
+            finishSilently()
+            return
+        }
+
         val requested = intent?.getStringArrayExtra("permissions")
             ?.filter { it.isNotBlank() }
             ?.ifEmpty { null }
@@ -31,7 +38,7 @@ class PermissionGrantActivity : Activity() {
 
         if (missing.isEmpty()) {
             setResult(RESULT_OK)
-            finish()
+            finishSilently()
             return
         }
 
@@ -39,6 +46,12 @@ class PermissionGrantActivity : Activity() {
             requestedAtMs = System.currentTimeMillis()
             requestPermissions(missing.toTypedArray(), REQ_CODE)
         }
+    }
+
+    private fun finishSilently() {
+        finish()
+        @Suppress("DEPRECATION")
+        overridePendingTransition(0, 0)
     }
 
     override fun onRequestPermissionsResult(
