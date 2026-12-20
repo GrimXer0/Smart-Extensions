@@ -40,7 +40,7 @@ class PixelBudsExtensionReceiver : BroadcastReceiver() {
         scope.launch {
             try {
                 if (!MaestroProtocol.hasBluetoothPermission(context)) {
-                    error("Bluetooth permission not granted. Open 'Smart · Pixel Buds Pro 2' and tap 'Grant Bluetooth Permission'.")
+                    error("Bluetooth permission not granted. Open Smart → Add-ons → Installed to grant Nearby Devices permission.")
                 }
                 val params = parseParamsJson(paramsJson)
                 val varsBundle = Bundle()
@@ -98,6 +98,47 @@ class PixelBudsExtensionReceiver : BroadcastReceiver() {
                         if (status.rightBattery >= 0) varsBundle.putString("buds_right_battery", status.rightBattery.toString())
                         if (status.caseBattery >= 0) varsBundle.putString("buds_case_battery", status.caseBattery.toString())
                         varsBundle.putString("buds_anc_mode", status.ancMode)
+                    }
+
+                    "__diagnostics" -> {
+                        val trace = mutableListOf<String>()
+                        val dev = runCatching { MaestroProtocol.inspectPairedBuds(context) }.getOrNull()
+                        val official = MaestroProtocol.isOfficialPixelBudsAppInstalled(context)
+                        val header = buildString {
+                            appendLine("Device: ${dev?.name ?: "Not found"} (${dev?.address ?: "—"})")
+                            if (dev != null) {
+                                appendLine("Maestro UUID: ${if (dev.hasMaestroUuid) "Yes" else "No"} · Fast Pair UUID: ${if (dev.hasFastPairUuid) "Yes" else "No"}")
+                            }
+                            appendLine("Official Pixel Buds app installed: ${if (official) "Yes" else "No"}")
+                        }
+                        val testMode = params["test_anc"].orEmpty().trim()
+                        val resultText = if (testMode.isNotEmpty()) {
+                            runCatching {
+                                val transport = MaestroProtocol.setAncMode(context, testMode, trace)
+                                "SUCCESS: Set ANC to $testMode via $transport"
+                            }.getOrElse { "FAILED: ${it.message}" }
+                        } else {
+                            runCatching {
+                                val s = MaestroProtocol.readBatteryAndAnc(context, trace)
+                                "SUCCESS (${s.transport}${if (s.channelId >= 0) ", ch=${s.channelId}" else ""})\n" +
+                                    "Firmware: ${s.firmware.ifBlank { "—" }}\n" +
+                                    "ANC: ${s.ancMode}\n" +
+                                    "Left: ${s.leftBattery}% · Right: ${s.rightBattery}% · Case: ${s.caseBattery}%"
+                            }.getOrElse { "FAILED: ${it.message}" }
+                        }
+                        val fullReport = buildString {
+                            append(header)
+                            appendLine()
+                            appendLine(resultText)
+                            if (trace.isNotEmpty()) {
+                                appendLine()
+                                appendLine("--- Trace ---")
+                                append(trace.joinToString("\n"))
+                            }
+                        }
+                        val extras = Bundle().apply { putString("diagnostics", fullReport) }
+                        pending.setResult(Activity.RESULT_OK, fullReport, extras)
+                        return@launch
                     }
 
                     else -> error("Unknown Pixel Buds action: $actionId")

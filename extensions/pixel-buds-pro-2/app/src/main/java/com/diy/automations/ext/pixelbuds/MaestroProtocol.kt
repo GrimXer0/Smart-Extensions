@@ -510,7 +510,7 @@ object MaestroProtocol {
     @SuppressLint("MissingPermission")
     fun findPixelBuds(context: Context): BluetoothDevice? {
         if (!hasBluetoothPermission(context)) {
-            error("Bluetooth permission not granted. Open 'Smart · Pixel Buds Pro 2' and tap 'Grant Bluetooth Permission'.")
+            error("Bluetooth permission not granted. Open Smart → Add-ons → Installed to grant Nearby Devices permission.")
         }
         val bm = context.getSystemService(Context.BLUETOOTH_SERVICE) as? BluetoothManager
         val adapter: BluetoothAdapter = bm?.adapter ?: error("Bluetooth adapter unavailable.")

@@ -7,15 +7,18 @@
 
     <application
         android:allowBackup="false"
-        android:label="Smart · Pixel Buds Pro 2"
-        android:theme="@android:style/Theme.DeviceDefault">
+        android:label="Smart · Pixel Buds Pro 2">
 
+        <!-- Headless transparent activity invoked only by Smart when runtime permissions are needed -->
         <activity
-            android:name=".MainActivity"
-            android:exported="true">
+            android:name=".PermissionGrantActivity"
+            android:exported="true"
+            android:excludeFromRecents="true"
+            android:taskAffinity=""
+            android:theme="@android:style/Theme.Translucent.NoTitleBar">
             <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-                <category android:name="android.intent.category.LAUNCHER" />
+                <action android:name="com.diy.automations.extension.ACTION_REQUEST_PERMISSIONS" />
+                <category android:name="android.intent.category.DEFAULT" />
             </intent-filter>
         </activity>
 
