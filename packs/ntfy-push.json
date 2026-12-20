@@ -1,14 +1,30 @@
 {
   "id": "ntfy-push",
   "name": "ntfy Push Alerts",
-  "version": "1.0.1",
-  "versionCode": 2,
+  "version": "1.1.0",
+  "versionCode": 3,
   "minApiVersion": 1,
   "author": "GrimXer0",
-  "description": "Send instant push notifications to ntfy.sh or your own self-hosted ntfy server.",
+  "description": "Send instant push notifications to ntfy.sh or your own self-hosted ntfy server. Set your server and optional encrypted Bearer token once in Installed → Configure.",
   "category": "Messaging",
   "icon": "ntfy",
   "capabilities": ["HTTP"],
+  "config": [
+    {
+      "key": "server",
+      "label": "ntfy Server URL",
+      "type": "TEXT",
+      "defaultValue": "https://ntfy.sh",
+      "placeholder": "https://ntfy.sh"
+    },
+    {
+      "key": "auth_header",
+      "label": "Authorization Header (optional, e.g. Bearer tk_...)",
+      "type": "SECRET",
+      "defaultValue": "",
+      "placeholder": "Bearer tk_..."
+    }
+  ],
   "actions": [
     {
       "id": "publish",
@@ -17,12 +33,6 @@
       "icon": "ntfy",
       "executionType": "HTTP",
       "params": [
-        {
-          "key": "server",
-          "label": "Server URL",
-          "type": "TEXT",
-          "defaultValue": "https://ntfy.sh"
-        },
         {
           "key": "topic",
           "label": "Topic",
@@ -51,8 +61,9 @@
         }
       ],
       "httpMethod": "POST",
-      "httpUrl": "{{server}}/{{topic}}",
+      "httpUrl": "{{config.server}}/{{topic}}",
       "httpHeaders": {
+        "Authorization": "{{config.auth_header}}",
         "Title": "{{title}}",
         "Priority": "{{priority}}",
         "Content-Type": "text/plain"

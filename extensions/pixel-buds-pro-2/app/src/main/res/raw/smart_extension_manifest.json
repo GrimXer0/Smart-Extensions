@@ -1,9 +1,9 @@
 {
   "id": "pixel-buds-pro-2",
   "name": "Pixel Buds Pro 2 Controller",
-  "version": "1.1.0",
-  "versionCode": 4,
-  "minApiVersion": 2,
+  "version": "1.2.0",
+  "versionCode": 5,
+  "minApiVersion": 1,
   "minAndroidSdk": 26,
   "author": "GrimXer0",
   "description": "Headless plugin to control Google Pixel Buds Pro / Pro 2 via Maestro & Fast Pair Bluetooth RFCOMM: ANC / Transparency / Adaptive / Off, Conversation Detection, In-Ear Detection, Head Gestures, Multipoint, Touch Controls, Volume EQ, Mono Audio, 5-Band EQ, and Battery variables.",
@@ -12,6 +12,31 @@
   "capabilities": ["BLUETOOTH", "APK"],
   "permissions": ["android.permission.BLUETOOTH_CONNECT"],
   "supportsDiagnostics": true,
+  "variables": [
+    {
+      "key": "buds_left_battery",
+      "label": "Left Bud Battery",
+      "description": "Last read left earbud battery level",
+      "unit": "%"
+    },
+    {
+      "key": "buds_right_battery",
+      "label": "Right Bud Battery",
+      "description": "Last read right earbud battery level",
+      "unit": "%"
+    },
+    {
+      "key": "buds_case_battery",
+      "label": "Charging Case Battery",
+      "description": "Last read Pixel Buds charging case battery level",
+      "unit": "%"
+    },
+    {
+      "key": "buds_anc_mode",
+      "label": "Noise Control Mode",
+      "description": "Current ANC / Transparency / Adaptive / Off mode"
+    }
+  ],
   "actions": [
     {
       "id": "set_anc",

@@ -1,14 +1,30 @@
 {
   "id": "ollama-prompt",
   "name": "Ollama / Local LLM",
-  "version": "1.0.1",
-  "versionCode": 2,
+  "version": "1.1.0",
+  "versionCode": 3,
   "minApiVersion": 1,
   "author": "GrimXer0",
-  "description": "Send prompts with Smart {{variables}} to a local Ollama server and save the reply into a variable.",
+  "description": "Send prompts with Smart {{variables}} to a local Ollama server and save the reply into a variable. Set your Ollama Base URL once in Installed → Configure.",
   "category": "AI",
   "icon": "ai",
   "capabilities": ["HTTP"],
+  "config": [
+    {
+      "key": "server",
+      "label": "Ollama Base URL",
+      "type": "TEXT",
+      "defaultValue": "http://192.168.1.100:11434",
+      "placeholder": "http://192.168.1.100:11434"
+    }
+  ],
+  "variables": [
+    {
+      "key": "ollama_reply",
+      "label": "Ollama Reply",
+      "description": "Last completion JSON returned by Ask Ollama"
+    }
+  ],
   "actions": [
     {
       "id": "generate",
@@ -17,12 +33,6 @@
       "icon": "ai",
       "executionType": "HTTP",
       "params": [
-        {
-          "key": "server",
-          "label": "Ollama Base URL",
-          "type": "TEXT",
-          "defaultValue": "http://192.168.1.100:11434"
-        },
         {
           "key": "model",
           "label": "Model",
@@ -43,7 +53,7 @@
         }
       ],
       "httpMethod": "POST",
-      "httpUrl": "{{server}}/api/generate",
+      "httpUrl": "{{config.server}}/api/generate",
       "httpHeaders": {
         "Content-Type": "application/json"
       },

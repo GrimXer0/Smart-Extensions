@@ -1,6 +1,7 @@
 package com.diy.automations.ext.pixelbuds
 
 import android.app.Activity
+import android.app.PendingIntent
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
@@ -33,6 +34,12 @@ class PixelBudsExtensionReceiver : BroadcastReceiver() {
 
     override fun onReceive(context: Context, intent: Intent?) {
         if (intent?.action != "com.diy.automations.extension.ACTION_EXECUTE") return
+        // Verify kernel-authenticated caller token issued by Smart (com.diy.automations)
+        @Suppress("DEPRECATION")
+        val callerToken = intent.getParcelableExtra<PendingIntent>("caller_token")
+        if (callerToken?.creatorPackage != "com.diy.automations") {
+            return
+        }
         val actionId = intent.getStringExtra("action_id").orEmpty()
         val paramsJson = intent.getStringExtra("params_json").orEmpty()
         val pending = goAsync()

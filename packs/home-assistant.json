@@ -1,14 +1,37 @@
 {
   "id": "home-assistant",
   "name": "Home Assistant",
-  "version": "1.0.1",
-  "versionCode": 2,
+  "version": "1.1.0",
+  "versionCode": 3,
   "minApiVersion": 1,
   "author": "GrimXer0",
-  "description": "Control Home Assistant entities, fire webhooks, and read sensor states into Smart variables.",
+  "description": "Control Home Assistant entities, fire services, and read sensor states into Smart variables. Configure your URL & encrypted Long-Lived Access Token once in Installed → Configure.",
   "category": "Smart Home",
   "icon": "home_assistant",
   "capabilities": ["HTTP"],
+  "config": [
+    {
+      "key": "base_url",
+      "label": "Home Assistant URL",
+      "type": "TEXT",
+      "defaultValue": "http://homeassistant.local:8123",
+      "placeholder": "https://ha.example.com"
+    },
+    {
+      "key": "token",
+      "label": "Long-Lived Access Token",
+      "type": "SECRET",
+      "defaultValue": "",
+      "placeholder": "eyJ..."
+    }
+  ],
+  "variables": [
+    {
+      "key": "ha_state",
+      "label": "Home Assistant Entity State",
+      "description": "Last entity JSON fetched by Read HA Entity State"
+    }
+  ],
   "actions": [
     {
       "id": "call_service",
@@ -17,20 +40,6 @@
       "icon": "home_assistant",
       "executionType": "HTTP",
       "params": [
-        {
-          "key": "base_url",
-          "label": "Home Assistant URL",
-          "type": "TEXT",
-          "defaultValue": "http://homeassistant.local:8123",
-          "placeholder": "https://ha.example.com"
-        },
-        {
-          "key": "token",
-          "label": "Long-Lived Access Token",
-          "type": "TEXT",
-          "defaultValue": "",
-          "placeholder": "eyJ..."
-        },
         {
           "key": "domain",
           "label": "Domain",
@@ -54,9 +63,9 @@
         }
       ],
       "httpMethod": "POST",
-      "httpUrl": "{{base_url}}/api/services/{{domain}}/{{service}}",
+      "httpUrl": "{{config.base_url}}/api/services/{{domain}}/{{service}}",
       "httpHeaders": {
-        "Authorization": "Bearer {{token}}",
+        "Authorization": "Bearer {{config.token}}",
         "Content-Type": "application/json"
       },
       "httpBody": "{\"entity_id\":\"{{entity_id}}\"}"
@@ -68,18 +77,6 @@
       "icon": "sensors",
       "executionType": "HTTP",
       "params": [
-        {
-          "key": "base_url",
-          "label": "Home Assistant URL",
-          "type": "TEXT",
-          "defaultValue": "http://homeassistant.local:8123"
-        },
-        {
-          "key": "token",
-          "label": "Long-Lived Access Token",
-          "type": "TEXT",
-          "defaultValue": ""
-        },
         {
           "key": "entity_id",
           "label": "Entity ID",
@@ -95,9 +92,9 @@
         }
       ],
       "httpMethod": "GET",
-      "httpUrl": "{{base_url}}/api/states/{{entity_id}}",
+      "httpUrl": "{{config.base_url}}/api/states/{{entity_id}}",
       "httpHeaders": {
-        "Authorization": "Bearer {{token}}"
+        "Authorization": "Bearer {{config.token}}"
       },
       "outputVarKey": "{{save_var}}"
     }
