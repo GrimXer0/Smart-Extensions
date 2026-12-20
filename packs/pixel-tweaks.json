@@ -1,8 +1,10 @@
 {
   "id": "pixel-tweaks",
   "name": "Pixel Tweaks Pack",
-  "version": "1.0.2",
-  "versionCode": 3,
+  "version": "1.2.0",
+  "versionCode": 4,
+  "minApiVersion": 1,
+  "minAndroidSdk": 31,
   "author": "GrimXer0",
   "description": "Pixel-exclusive controls: Charging Optimization (Adaptive / 80% Limit), Comfort View (Pixel 10+), Quick Tap (toggle, action & sensitivity), Lock Screen Clock Styles, Double-Line Clock, Flip to Shhh, Screen Attention, Screen Protector Mode, Adaptive Connectivity, Adaptive Tone, Color Profile, Live Caption, Flip Camera Gesture, Glanceable Hub, and Now Playing History.",
   "category": "Hardware",
