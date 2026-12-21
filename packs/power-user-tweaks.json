@@ -10,6 +10,48 @@
   "category": "System",
   "icon": "settings",
   "capabilities": ["SHIZUKU"],
+  "behaviorSignals": [
+    {
+      "id": "stay_awake_charging_on",
+      "label": "Stay Awake While Charging enabled",
+      "kind": "SETTING",
+      "table": "global",
+      "key": "stay_on_while_plugged_in",
+      "matchValue": "7",
+      "actionId": "stay_awake_charging",
+      "actionParams": { "mode": "On" }
+    },
+    {
+      "id": "stay_awake_charging_off",
+      "label": "Stay Awake While Charging disabled",
+      "kind": "SETTING",
+      "table": "global",
+      "key": "stay_on_while_plugged_in",
+      "matchValue": "0",
+      "actionId": "stay_awake_charging",
+      "actionParams": { "mode": "Off" }
+    },
+    {
+      "id": "show_taps_on",
+      "label": "Show Taps enabled",
+      "kind": "SETTING",
+      "table": "system",
+      "key": "show_touches",
+      "matchValue": "1",
+      "actionId": "show_taps",
+      "actionParams": { "enabled": "On" }
+    },
+    {
+      "id": "show_taps_off",
+      "label": "Show Taps disabled",
+      "kind": "SETTING",
+      "table": "system",
+      "key": "show_touches",
+      "matchValue": "0",
+      "actionId": "show_taps",
+      "actionParams": { "enabled": "Off" }
+    }
+  ],
   "actions": [
     {
       "id": "refresh_rate",

@@ -10,6 +10,78 @@
   "category": "Hardware",
   "icon": "comfort_view",
   "capabilities": ["SHIZUKU"],
+  "behaviorSignals": [
+    {
+      "id": "comfort_view_on",
+      "label": "Comfort View turned on",
+      "kind": "SETTING",
+      "table": "system",
+      "key": "cv_enabled",
+      "matchValue": "1",
+      "actionId": "comfort_view",
+      "actionParams": { "state": "On" }
+    },
+    {
+      "id": "comfort_view_off",
+      "label": "Comfort View turned off",
+      "kind": "SETTING",
+      "table": "system",
+      "key": "cv_enabled",
+      "matchValue": "0",
+      "actionId": "comfort_view",
+      "actionParams": { "state": "Off" }
+    },
+    {
+      "id": "live_caption_on",
+      "label": "Live Caption turned on",
+      "kind": "SETTING",
+      "table": "secure",
+      "key": "odi_captions_enabled",
+      "matchValue": "1",
+      "actionId": "live_caption",
+      "actionParams": { "state": "On" }
+    },
+    {
+      "id": "live_caption_off",
+      "label": "Live Caption turned off",
+      "kind": "SETTING",
+      "table": "secure",
+      "key": "odi_captions_enabled",
+      "matchValue": "0",
+      "actionId": "live_caption",
+      "actionParams": { "state": "Off" }
+    },
+    {
+      "id": "charging_limit_80",
+      "label": "Charging Limit 80% enabled",
+      "kind": "SETTING",
+      "table": "secure",
+      "key": "charge_optimization_mode",
+      "matchValue": "1",
+      "actionId": "charging_mode",
+      "actionParams": { "mode": "Limit 80%" }
+    },
+    {
+      "id": "flip_to_shhh_on",
+      "label": "Flip to Shhh enabled",
+      "kind": "SETTING",
+      "table": "secure",
+      "key": "silence_gesture",
+      "matchValue": "1",
+      "actionId": "flip_to_shhh",
+      "actionParams": { "state": "On" }
+    },
+    {
+      "id": "screen_attention_on",
+      "label": "Screen Attention enabled",
+      "kind": "SETTING",
+      "table": "secure",
+      "key": "adaptive_sleep",
+      "matchValue": "1",
+      "actionId": "screen_attention",
+      "actionParams": { "state": "On" }
+    }
+  ],
   "actions": [
     {
       "id": "charging_mode",
