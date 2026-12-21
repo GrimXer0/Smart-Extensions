@@ -1,12 +1,12 @@
 {
   "id": "pixel-tweaks",
   "name": "Pixel Tweaks Pack",
-  "version": "1.0.0",
-  "versionCode": 1,
+  "version": "1.1.0",
+  "versionCode": 2,
   "minApiVersion": 1,
   "minAndroidSdk": 31,
   "author": "GrimXer0",
-  "description": "Pixel-exclusive controls: Charging Optimization (Adaptive / 80% Limit), Comfort View (Pixel 10+), Quick Tap (toggle, action & sensitivity), Lock Screen Clock Styles, Double-Line Clock, Flip to Shhh, Screen Attention, Screen Protector Mode, Adaptive Connectivity, Adaptive Tone, Color Profile, Live Caption, Flip Camera Gesture, Glanceable Hub, and Now Playing History.",
+  "description": "Pixel-exclusive controls with On/Off/Toggle support: Charging Optimization (Adaptive / 80% Limit), Comfort View (Pixel 10+), Quick Tap (toggle, action & sensitivity), Lock Screen Clock Styles, Double-Line Clock, Flip to Shhh, Screen Attention, Screen Protector Mode, Adaptive Connectivity, Adaptive Tone, Color Profile, Live Caption, Flip Camera Gesture, Glanceable Hub, and Now Playing History.",
   "category": "Hardware",
   "icon": "comfort_view",
   "capabilities": ["SHIZUKU"],
@@ -31,7 +31,7 @@
     {
       "id": "comfort_view",
       "label": "Comfort View (Pixel 10+)",
-      "description": "Toggle Pixel 10/11+ Comfort View eye-comfort display mode",
+      "description": "Turn On, turn Off, or Toggle Pixel 10/11+ Comfort View eye-comfort display mode",
       "icon": "comfort_view",
       "executionType": "SHELL",
       "params": [
@@ -39,16 +39,16 @@
           "key": "state",
           "label": "State",
           "type": "SELECT",
-          "defaultValue": "On",
-          "options": ["On", "Off"]
+          "defaultValue": "Toggle",
+          "options": ["On", "Off", "Toggle"]
         }
       ],
-      "shellCommand": "v=0; [ \"{{state}}\" = \"On\" -o \"{{state}}\" = \"1\" ] && v=1; settings put system cv_enabled $v && settings put secure comfort_view_enabled $v"
+      "shellCommand": "if [ \"{{state}}\" = \"Toggle\" ]; then cur=$(settings get system cv_enabled 2>/dev/null); [ \"$cur\" = \"null\" -o -z \"$cur\" ] && cur=$(settings get secure comfort_view_enabled 2>/dev/null); [ \"$cur\" = \"1\" ] && v=0 || v=1; elif [ \"{{state}}\" = \"On\" -o \"{{state}}\" = \"1\" ]; then v=1; else v=0; fi; settings put system cv_enabled $v && settings put secure comfort_view_enabled $v"
     },
     {
       "id": "quick_tap",
       "label": "Quick Tap (Back Tap)",
-      "description": "Enable or disable Pixel's double-tap-on-back gesture (Columbus)",
+      "description": "Turn On, turn Off, or Toggle Pixel's double-tap-on-back gesture (Columbus)",
       "icon": "touch",
       "executionType": "SHELL",
       "params": [
@@ -56,11 +56,11 @@
           "key": "state",
           "label": "State",
           "type": "SELECT",
-          "defaultValue": "On",
-          "options": ["On", "Off"]
+          "defaultValue": "Toggle",
+          "options": ["On", "Off", "Toggle"]
         }
       ],
-      "shellCommand": "v=0; [ \"{{state}}\" = \"On\" -o \"{{state}}\" = \"1\" ] && v=1; settings put secure columbus_enabled $v"
+      "shellCommand": "if [ \"{{state}}\" = \"Toggle\" ]; then cur=$(settings get secure columbus_enabled 2>/dev/null); [ \"$cur\" = \"1\" ] && v=0 || v=1; elif [ \"{{state}}\" = \"On\" -o \"{{state}}\" = \"1\" ]; then v=1; else v=0; fi; settings put secure columbus_enabled $v"
     },
     {
       "id": "quick_tap_action",
@@ -90,11 +90,11 @@
           "key": "state",
           "label": "Require Stronger Taps",
           "type": "SELECT",
-          "defaultValue": "On",
-          "options": ["On", "Off"]
+          "defaultValue": "Toggle",
+          "options": ["On", "Off", "Toggle"]
         }
       ],
-      "shellCommand": "v=0; [ \"{{state}}\" = \"On\" -o \"{{state}}\" = \"1\" ] && v=1; settings put secure columbus_low_sensitivity $v"
+      "shellCommand": "if [ \"{{state}}\" = \"Toggle\" ]; then cur=$(settings get secure columbus_low_sensitivity 2>/dev/null); [ \"$cur\" = \"1\" ] && v=0 || v=1; elif [ \"{{state}}\" = \"On\" -o \"{{state}}\" = \"1\" ]; then v=1; else v=0; fi; settings put secure columbus_low_sensitivity $v"
     },
     {
       "id": "lock_screen_clock",
@@ -127,7 +127,7 @@
     {
       "id": "double_line_clock",
       "label": "Double-Line Lock Screen Clock",
-      "description": "Toggle Pixel's large stacked two-line lock screen clock",
+      "description": "Turn On, turn Off, or Toggle Pixel's large stacked two-line lock screen clock",
       "icon": "display",
       "executionType": "SHELL",
       "params": [
@@ -135,16 +135,16 @@
           "key": "state",
           "label": "State",
           "type": "SELECT",
-          "defaultValue": "On",
-          "options": ["On", "Off"]
+          "defaultValue": "Toggle",
+          "options": ["On", "Off", "Toggle"]
         }
       ],
-      "shellCommand": "v=0; [ \"{{state}}\" = \"On\" -o \"{{state}}\" = \"1\" ] && v=1; settings put secure lockscreen_use_double_line_clock $v"
+      "shellCommand": "if [ \"{{state}}\" = \"Toggle\" ]; then cur=$(settings get secure lockscreen_use_double_line_clock 2>/dev/null); [ \"$cur\" = \"1\" ] && v=0 || v=1; elif [ \"{{state}}\" = \"On\" -o \"{{state}}\" = \"1\" ]; then v=1; else v=0; fi; settings put secure lockscreen_use_double_line_clock $v"
     },
     {
       "id": "flip_to_shhh",
       "label": "Flip to Shhh",
-      "description": "Enable or disable Pixel Flip to Shhh face-down DND gesture",
+      "description": "Turn On, turn Off, or Toggle Pixel Flip to Shhh face-down DND gesture",
       "icon": "dnd",
       "executionType": "SHELL",
       "params": [
@@ -152,16 +152,16 @@
           "key": "state",
           "label": "State",
           "type": "SELECT",
-          "defaultValue": "On",
-          "options": ["On", "Off"]
+          "defaultValue": "Toggle",
+          "options": ["On", "Off", "Toggle"]
         }
       ],
-      "shellCommand": "v=0; [ \"{{state}}\" = \"On\" -o \"{{state}}\" = \"1\" ] && v=1; settings put secure silence_gesture $v"
+      "shellCommand": "if [ \"{{state}}\" = \"Toggle\" ]; then cur=$(settings get secure silence_gesture 2>/dev/null); [ \"$cur\" = \"1\" ] && v=0 || v=1; elif [ \"{{state}}\" = \"On\" -o \"{{state}}\" = \"1\" ]; then v=1; else v=0; fi; settings put secure silence_gesture $v"
     },
     {
       "id": "screen_attention",
       "label": "Screen Attention",
-      "description": "Keep Pixel screen awake while you're looking at it",
+      "description": "Keep Pixel screen awake while you're looking at it (On / Off / Toggle)",
       "icon": "display",
       "executionType": "SHELL",
       "params": [
@@ -169,16 +169,16 @@
           "key": "state",
           "label": "State",
           "type": "SELECT",
-          "defaultValue": "On",
-          "options": ["On", "Off"]
+          "defaultValue": "Toggle",
+          "options": ["On", "Off", "Toggle"]
         }
       ],
-      "shellCommand": "v=0; [ \"{{state}}\" = \"On\" -o \"{{state}}\" = \"1\" ] && v=1; settings put secure adaptive_sleep $v"
+      "shellCommand": "if [ \"{{state}}\" = \"Toggle\" ]; then cur=$(settings get secure adaptive_sleep 2>/dev/null); [ \"$cur\" = \"1\" ] && v=0 || v=1; elif [ \"{{state}}\" = \"On\" -o \"{{state}}\" = \"1\" ]; then v=1; else v=0; fi; settings put secure adaptive_sleep $v"
     },
     {
       "id": "screen_protector_mode",
       "label": "Screen Protector / Touch Sensitivity",
-      "description": "Boost Pixel touch sensitivity for screen protectors",
+      "description": "Boost Pixel touch sensitivity for screen protectors (On / Off / Toggle)",
       "icon": "touch",
       "executionType": "SHELL",
       "params": [
@@ -186,16 +186,16 @@
           "key": "state",
           "label": "State",
           "type": "SELECT",
-          "defaultValue": "On",
-          "options": ["On", "Off"]
+          "defaultValue": "Toggle",
+          "options": ["On", "Off", "Toggle"]
         }
       ],
-      "shellCommand": "v=0; [ \"{{state}}\" = \"On\" -o \"{{state}}\" = \"1\" ] && v=1; settings put secure touch_sensitivity_enabled $v"
+      "shellCommand": "if [ \"{{state}}\" = \"Toggle\" ]; then cur=$(settings get secure touch_sensitivity_enabled 2>/dev/null); [ \"$cur\" = \"1\" ] && v=0 || v=1; elif [ \"{{state}}\" = \"On\" -o \"{{state}}\" = \"1\" ]; then v=1; else v=0; fi; settings put secure touch_sensitivity_enabled $v"
     },
     {
       "id": "adaptive_connectivity",
       "label": "Adaptive Connectivity",
-      "description": "Toggle Pixel Adaptive Connectivity (smart 5G/LTE/Wi-Fi battery optimization)",
+      "description": "Turn On, turn Off, or Toggle Pixel Adaptive Connectivity",
       "icon": "wifi",
       "executionType": "SHELL",
       "params": [
@@ -203,16 +203,16 @@
           "key": "state",
           "label": "State",
           "type": "SELECT",
-          "defaultValue": "On",
-          "options": ["On", "Off"]
+          "defaultValue": "Toggle",
+          "options": ["On", "Off", "Toggle"]
         }
       ],
-      "shellCommand": "v=0; [ \"{{state}}\" = \"On\" -o \"{{state}}\" = \"1\" ] && v=1; settings put secure adaptive_connectivity_enabled $v"
+      "shellCommand": "if [ \"{{state}}\" = \"Toggle\" ]; then cur=$(settings get secure adaptive_connectivity_enabled 2>/dev/null); [ \"$cur\" = \"1\" ] && v=0 || v=1; elif [ \"{{state}}\" = \"On\" -o \"{{state}}\" = \"1\" ]; then v=1; else v=0; fi; settings put secure adaptive_connectivity_enabled $v"
     },
     {
       "id": "adaptive_tone",
       "label": "Adaptive Tone (Ambient EQ)",
-      "description": "Automatically adapt display white balance to ambient lighting",
+      "description": "Automatically adapt display white balance to ambient lighting (On / Off / Toggle)",
       "icon": "display",
       "executionType": "SHELL",
       "params": [
@@ -220,16 +220,16 @@
           "key": "state",
           "label": "State",
           "type": "SELECT",
-          "defaultValue": "On",
-          "options": ["On", "Off"]
+          "defaultValue": "Toggle",
+          "options": ["On", "Off", "Toggle"]
         }
       ],
-      "shellCommand": "v=0; [ \"{{state}}\" = \"On\" -o \"{{state}}\" = \"1\" ] && v=1; settings put secure display_white_balance_enabled $v"
+      "shellCommand": "if [ \"{{state}}\" = \"Toggle\" ]; then cur=$(settings get secure display_white_balance_enabled 2>/dev/null); [ \"$cur\" = \"1\" ] && v=0 || v=1; elif [ \"{{state}}\" = \"On\" -o \"{{state}}\" = \"1\" ]; then v=1; else v=0; fi; settings put secure display_white_balance_enabled $v"
     },
     {
       "id": "display_color_mode",
       "label": "Pixel Display Color Profile",
-      "description": "Switch Pixel screen color profile between Adaptive and Natural",
+      "description": "Switch or Toggle Pixel screen color profile between Adaptive and Natural",
       "icon": "display",
       "executionType": "SHELL",
       "params": [
@@ -237,16 +237,16 @@
           "key": "mode",
           "label": "Color Profile",
           "type": "SELECT",
-          "defaultValue": "Adaptive",
-          "options": ["Adaptive", "Natural"]
+          "defaultValue": "Toggle",
+          "options": ["Adaptive", "Natural", "Toggle"]
         }
       ],
-      "shellCommand": "if [ \"{{mode}}\" = \"Natural\" ]; then settings put system display_color_mode 0; else settings put system display_color_mode 3; fi"
+      "shellCommand": "if [ \"{{mode}}\" = \"Toggle\" ]; then cur=$(settings get system display_color_mode 2>/dev/null); [ \"$cur\" = \"0\" ] && v=3 || v=0; elif [ \"{{mode}}\" = \"Natural\" ]; then v=0; else v=3; fi; settings put system display_color_mode $v"
     },
     {
       "id": "live_caption",
       "label": "Live Caption",
-      "description": "Toggle Pixel on-device Live Caption for media & speech",
+      "description": "Turn On, turn Off, or Toggle Pixel on-device Live Caption for media & speech",
       "icon": "conversation",
       "executionType": "SHELL",
       "params": [
@@ -254,16 +254,16 @@
           "key": "state",
           "label": "State",
           "type": "SELECT",
-          "defaultValue": "On",
-          "options": ["On", "Off"]
+          "defaultValue": "Toggle",
+          "options": ["On", "Off", "Toggle"]
         }
       ],
-      "shellCommand": "v=0; [ \"{{state}}\" = \"On\" -o \"{{state}}\" = \"1\" ] && v=1; settings put secure odi_captions_enabled $v"
+      "shellCommand": "if [ \"{{state}}\" = \"Toggle\" ]; then cur=$(settings get secure odi_captions_enabled 2>/dev/null); [ \"$cur\" = \"1\" ] && v=0 || v=1; elif [ \"{{state}}\" = \"On\" -o \"{{state}}\" = \"1\" ]; then v=1; else v=0; fi; settings put secure odi_captions_enabled $v"
     },
     {
       "id": "camera_double_twist",
       "label": "Flip Camera Double-Twist",
-      "description": "Toggle Pixel double-twist wrist gesture to flip front/rear camera",
+      "description": "Turn On, turn Off, or Toggle Pixel double-twist wrist gesture to flip camera",
       "icon": "camera",
       "executionType": "SHELL",
       "params": [
@@ -271,16 +271,16 @@
           "key": "state",
           "label": "State",
           "type": "SELECT",
-          "defaultValue": "On",
-          "options": ["On", "Off"]
+          "defaultValue": "Toggle",
+          "options": ["On", "Off", "Toggle"]
         }
       ],
-      "shellCommand": "v=0; [ \"{{state}}\" = \"On\" -o \"{{state}}\" = \"1\" ] && v=1; settings put secure camera_double_twist_to_flip_enabled $v"
+      "shellCommand": "if [ \"{{state}}\" = \"Toggle\" ]; then cur=$(settings get secure camera_double_twist_to_flip_enabled 2>/dev/null); [ \"$cur\" = \"1\" ] && v=0 || v=1; elif [ \"{{state}}\" = \"On\" -o \"{{state}}\" = \"1\" ]; then v=1; else v=0; fi; settings put secure camera_double_twist_to_flip_enabled $v"
     },
     {
       "id": "glanceable_hub",
       "label": "Glanceable Hub (Lock Screen Widgets)",
-      "description": "Enable or disable Pixel Hub Mode / Lock Screen Widgets",
+      "description": "Turn On, turn Off, or Toggle Pixel Hub Mode / Lock Screen Widgets",
       "icon": "apps",
       "executionType": "SHELL",
       "params": [
@@ -288,11 +288,11 @@
           "key": "state",
           "label": "State",
           "type": "SELECT",
-          "defaultValue": "On",
-          "options": ["On", "Off"]
+          "defaultValue": "Toggle",
+          "options": ["On", "Off", "Toggle"]
         }
       ],
-      "shellCommand": "v=0; [ \"{{state}}\" = \"On\" -o \"{{state}}\" = \"1\" ] && v=1; settings put secure glanceable_hub_enabled $v"
+      "shellCommand": "if [ \"{{state}}\" = \"Toggle\" ]; then cur=$(settings get secure glanceable_hub_enabled 2>/dev/null); [ \"$cur\" = \"1\" ] && v=0 || v=1; elif [ \"{{state}}\" = \"On\" -o \"{{state}}\" = \"1\" ]; then v=1; else v=0; fi; settings put secure glanceable_hub_enabled $v"
     },
     {
       "id": "open_now_playing_history",
