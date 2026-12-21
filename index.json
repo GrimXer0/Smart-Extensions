@@ -24,6 +24,27 @@
       {
          "author" : "GrimXer0",
          "capabilities" : [
+            "SHIZUKU",
+            "APK"
+         ],
+         "category" : "Hardware",
+         "description" : "Headless Shizuku plugin (no launcher icon) to control the Google Pixel 11 Pro / Pro XL / Pro Fold rear 8-LED HiLight array via Android's ILightsManager Binder service: Solid colors, 13 animated patterns (Pulse, Breathe, Rainbow, Comet, Wave, Heartbeat, Strobe, Bounce, Radar, Converge, Police, Gradient, Twinkle), Flash Alerts, Progress/Battery Gauge, Per-LED Custom Arrays, Pixel 11 safe double-black-write clear, declared variables, and live diagnostics.",
+         "downloadUrl" : "https://github.com/GrimXer0/Smart-Extensions/releases/download/pixel-hilight-v1.0.0/smart-ext-pixel-hilight.apk",
+         "icon" : "sparkle",
+         "id" : "pixel-hilight",
+         "kind" : "NATIVE_APK",
+         "minAndroidSdk" : 31,
+         "minApiVersion" : 1,
+         "name" : "Pixel HiLight Controller",
+         "packageName" : "com.diy.automations.ext.hilight",
+         "sha256" : "0b2f17f375bc1fbc136fce9c2281afb63281e70c19ee1315c6811656a0c82c59",
+         "signerSha256" : "a9224831747136975c2a4e5a55eec613295e6069698f96e4f9a86b2001b2f999",
+         "version" : "1.0.0",
+         "versionCode" : 1
+      },
+      {
+         "author" : "GrimXer0",
+         "capabilities" : [
             "SHIZUKU"
          ],
          "category" : "Hardware",

@@ -1,0 +1,298 @@
+{
+  "id": "pixel-hilight",
+  "name": "Pixel HiLight Controller",
+  "version": "1.0.0",
+  "versionCode": 1,
+  "minApiVersion": 1,
+  "minAndroidSdk": 31,
+  "author": "GrimXer0",
+  "description": "Headless Shizuku plugin (no launcher icon) to control the Google Pixel 11 Pro / Pro XL / Pro Fold rear 8-LED HiLight array via Android's ILightsManager Binder service: Solid colors, 13 animated patterns (Pulse, Breathe, Rainbow, Comet, Wave, Heartbeat, Strobe, Bounce, Radar, Converge, Police, Gradient, Twinkle), Flash Alerts, Progress/Battery Gauge, Per-LED Custom Arrays, Pixel 11 safe double-black-write clear, declared variables, and live diagnostics.",
+  "category": "Hardware",
+  "icon": "sparkle",
+  "capabilities": ["SHIZUKU", "APK"],
+  "supportsDiagnostics": true,
+  "variables": [
+    {
+      "key": "hilight_active",
+      "label": "HiLight Active",
+      "description": "Whether Pixel HiLight LEDs are currently lit or animating (true/false)"
+    },
+    {
+      "key": "hilight_led_count",
+      "label": "HiLight LED Count",
+      "description": "Number of detected rear application LEDs (8 on Pixel 11 Pro series)"
+    },
+    {
+      "key": "hilight_pattern",
+      "label": "HiLight Pattern",
+      "description": "Currently active HiLight pattern or mode (off when idle)"
+    },
+    {
+      "key": "hilight_color",
+      "label": "HiLight Color",
+      "description": "Active primary hex color (#RRGGBB)"
+    },
+    {
+      "key": "hilight_brightness",
+      "label": "HiLight Brightness",
+      "description": "Active LED brightness percentage",
+      "unit": "%"
+    }
+  ],
+  "actions": [
+    {
+      "id": "set_solid",
+      "label": "Pixel HiLight: Solid Color",
+      "description": "Light the rear HiLight LED ring with a solid hex or named color (supports auto-off duration)",
+      "icon": "light",
+      "executionType": "NATIVE_IPC",
+      "params": [
+        {
+          "key": "color",
+          "label": "Color (hex or name)",
+          "type": "TEXT",
+          "defaultValue": "#4285F4",
+          "placeholder": "#4285F4 or red, cyan, green, amber, purple, warm, white"
+        },
+        {
+          "key": "brightness",
+          "label": "Brightness (%)",
+          "type": "NUMBER",
+          "defaultValue": "80"
+        },
+        {
+          "key": "duration_sec",
+          "label": "Duration (sec, 0 = stay on)",
+          "type": "NUMBER",
+          "defaultValue": "0"
+        },
+        {
+          "key": "priority",
+          "label": "Session Priority (-10 to 10)",
+          "type": "NUMBER",
+          "defaultValue": "5"
+        }
+      ]
+    },
+    {
+      "id": "set_pattern",
+      "label": "Pixel HiLight: Play Animation",
+      "description": "Play an animated pattern across the 8 rear HiLight LEDs via the background Shizuku renderer",
+      "icon": "sparkle",
+      "executionType": "NATIVE_IPC",
+      "params": [
+        {
+          "key": "pattern",
+          "label": "Pattern",
+          "type": "SELECT",
+          "defaultValue": "pulse",
+          "options": [
+            "pulse",
+            "breathe",
+            "rainbow",
+            "comet",
+            "wave",
+            "heartbeat",
+            "strobe",
+            "bounce",
+            "radar",
+            "converge",
+            "police",
+            "gradient",
+            "twinkle"
+          ]
+        },
+        {
+          "key": "color",
+          "label": "Primary Color",
+          "type": "TEXT",
+          "defaultValue": "#4285F4",
+          "placeholder": "#4285F4 or named color"
+        },
+        {
+          "key": "secondary_color",
+          "label": "Secondary Color (gradient/wave/police)",
+          "type": "TEXT",
+          "defaultValue": "#34A853",
+          "placeholder": "#34A853 or blank for single-color"
+        },
+        {
+          "key": "brightness",
+          "label": "Brightness (%)",
+          "type": "NUMBER",
+          "defaultValue": "85"
+        },
+        {
+          "key": "speed_ms",
+          "label": "Cycle Speed (ms)",
+          "type": "NUMBER",
+          "defaultValue": "1600"
+        },
+        {
+          "key": "duration_sec",
+          "label": "Duration (sec, 0 = loop continuously)",
+          "type": "NUMBER",
+          "defaultValue": "10"
+        },
+        {
+          "key": "priority",
+          "label": "Session Priority (-10 to 10)",
+          "type": "NUMBER",
+          "defaultValue": "5"
+        }
+      ]
+    },
+    {
+      "id": "flash_alert",
+      "label": "Pixel HiLight: Flash Alert",
+      "description": "Flash the rear LEDs N times for notifications, NFC taps, or trigger confirmation, then cleanly release",
+      "icon": "notification",
+      "executionType": "NATIVE_IPC",
+      "params": [
+        {
+          "key": "color",
+          "label": "Color",
+          "type": "TEXT",
+          "defaultValue": "#00E5FF",
+          "placeholder": "#00E5FF or named color"
+        },
+        {
+          "key": "style",
+          "label": "Alert Style",
+          "type": "SELECT",
+          "defaultValue": "pulse",
+          "options": ["pulse", "flash", "heartbeat", "comet", "rainbow"]
+        },
+        {
+          "key": "count",
+          "label": "Flash Count (1-20)",
+          "type": "NUMBER",
+          "defaultValue": "3"
+        },
+        {
+          "key": "brightness",
+          "label": "Brightness (%)",
+          "type": "NUMBER",
+          "defaultValue": "100"
+        },
+        {
+          "key": "speed_ms",
+          "label": "Per-Flash Speed (ms)",
+          "type": "NUMBER",
+          "defaultValue": "650"
+        }
+      ]
+    },
+    {
+      "id": "set_progress",
+      "label": "Pixel HiLight: Progress Gauge",
+      "description": "Display a 0-100% progress bar across the 8 rear LEDs (great with {{battery_level}} or timers)",
+      "icon": "battery",
+      "executionType": "NATIVE_IPC",
+      "params": [
+        {
+          "key": "percent",
+          "label": "Percent (0-100, supports {{vars}})",
+          "type": "NUMBER",
+          "defaultValue": "50"
+        },
+        {
+          "key": "color",
+          "label": "Fill Color ('auto' = Red→Amber→Green)",
+          "type": "TEXT",
+          "defaultValue": "auto",
+          "placeholder": "auto, #34A853, cyan, etc."
+        },
+        {
+          "key": "background_color",
+          "label": "Unlit LED Color",
+          "type": "TEXT",
+          "defaultValue": "#000000"
+        },
+        {
+          "key": "brightness",
+          "label": "Brightness (%)",
+          "type": "NUMBER",
+          "defaultValue": "80"
+        },
+        {
+          "key": "pulse_tip",
+          "label": "Pulse Leading LED",
+          "type": "BOOLEAN",
+          "defaultValue": "true"
+        },
+        {
+          "key": "duration_sec",
+          "label": "Duration (sec, 0 = stay on)",
+          "type": "NUMBER",
+          "defaultValue": "0"
+        }
+      ]
+    },
+    {
+      "id": "set_custom_leds",
+      "label": "Pixel HiLight: Custom Per-LED Colors",
+      "description": "Assign individual colors to each of the 8 LEDs with optional rotation",
+      "icon": "sparkle",
+      "executionType": "NATIVE_IPC",
+      "params": [
+        {
+          "key": "colors",
+          "label": "Comma-Separated LED Colors",
+          "type": "TEXT",
+          "defaultValue": "#4285F4,#EA4335,#FBBC05,#34A853,#4285F4,#EA4335,#FBBC05,#34A853",
+          "placeholder": "Up to 8 hex or named colors separated by commas"
+        },
+        {
+          "key": "brightness",
+          "label": "Brightness (%)",
+          "type": "NUMBER",
+          "defaultValue": "80"
+        },
+        {
+          "key": "rotate_ms",
+          "label": "Rotate Step (ms, 0 = static)",
+          "type": "NUMBER",
+          "defaultValue": "0"
+        },
+        {
+          "key": "duration_sec",
+          "label": "Duration (sec, 0 = stay on)",
+          "type": "NUMBER",
+          "defaultValue": "0"
+        }
+      ]
+    },
+    {
+      "id": "turn_off",
+      "label": "Pixel HiLight: Turn Off",
+      "description": "Stop animations, perform Pixel 11 safe double-black-write clear, and release the lights session",
+      "icon": "stop",
+      "executionType": "NATIVE_IPC",
+      "params": [
+        {
+          "key": "force_clear",
+          "label": "Force Stuck-LED Clear",
+          "type": "BOOLEAN",
+          "defaultValue": "false"
+        }
+      ]
+    },
+    {
+      "id": "read_status",
+      "label": "Pixel HiLight: Read Status",
+      "description": "Reads active state, LED count, pattern, color & brightness into {{hilight_*}} variables",
+      "icon": "sensors",
+      "executionType": "NATIVE_IPC",
+      "params": []
+    },
+    {
+      "id": "authorize_shizuku",
+      "label": "Pixel HiLight: Authorize Shizuku",
+      "description": "Opens Shizuku's 1-tap permission prompt for Pixel HiLight right over Smart",
+      "icon": "shield",
+      "executionType": "NATIVE_IPC",
+      "params": []
+    }
+  ]
+}

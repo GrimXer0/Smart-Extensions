@@ -25,6 +25,7 @@ Every extension is **versioned independently** and declares its own Smart Extens
 | Extension | ID | Kind | Version | Requirements | Capabilities | Highlights |
 | --- | --- | --- | --- | --- | --- | --- |
 | **Pixel Buds Pro 2 Controller** | `pixel-buds-pro-2` | Headless APK | `v1.0.0` (`1`) | API `v1+` · Android `8.0+` | `BLUETOOTH`, `APK` | Headless Maestro + Fast Pair RFCOMM control (ANC / Aware / Adaptive / Off, Conversation Detection, In-Ear Detection, Head Gestures, Multipoint, Touch Controls, Volume EQ, Mono Audio, 5-Band EQ, declared Battery/ANC variables, Binder ContentProvider IPC, transport caching, in-app diagnostics) |
+| **Pixel HiLight Controller** | `pixel-hilight` | Headless APK | `v1.0.0` (`1`) | API `v1+` · Android `12+` (Pixel 11 Pro) | `SHIZUKU`, `APK` | Headless Shizuku `UserService` controlling the Pixel 11 Pro rear 8-LED HiLight array via `ILightsManager`: Solid colors, 13 animated patterns, Flash Alerts, 0–100% Progress Gauge, Per-LED Custom Arrays, Pixel 11 safe double-black-write clear, declared `{{hilight_*}}` variables, and live diagnostics |
 | **Pixel Tweaks Pack** | `pixel-tweaks` | JSON Pack | `v1.0.0` (`1`) | API `v1+` · Android `12+` | `SHIZUKU` | 17 Pixel-exclusive controls: Charging Optimization (Adaptive / 80% Limit / Off), Comfort View (Pixel 10+), Quick Tap (toggle, action & stronger taps), Lock Screen Clock Styles (10 faces), Double-Line Clock, Flip to Shhh, Screen Attention, Screen Protector Mode, Adaptive Connectivity, Adaptive Tone, Color Profile, Live Caption, Flip Camera Double-Twist, Glanceable Hub, Open Now Playing History |
 | **Power User Tweaks** | `power-user-tweaks` | JSON Pack | `v1.0.0` (`1`) | API `v1+` · Android `8.0+` | `SHIZUKU` | Universal Android tweaks: Refresh Rate, Animation Scale, Stay Awake While Charging, Show Taps, Private DNS, Freeze/Unfreeze App, Force-Stop App, Set Default Launcher |
 | **Home Assistant** | `home-assistant` | JSON Pack | `v1.0.0` (`1`) | API `v1+` | `HTTP` | Call HA services & read entity states into `{{ha_state}}` with shared encrypted `config` (`base_url` + Keystore-encrypted Long-Lived Access Token) |
@@ -55,15 +56,17 @@ Every extension is **versioned independently** and declares its own Smart Extens
 │   ├── ntfy-push.json
 │   └── ollama-prompt.json
 └── extensions/                               # Source code for headless Native APK plugins
-    └── pixel-buds-pro-2/
-        └── app/
-            └── src/main/
-                ├── AndroidManifest.xml       # Headless manifest (no MAIN/LAUNCHER)
-                ├── res/raw/smart_extension_manifest.json
-                └── java/com/diy/automations/ext/pixelbuds/
-                    ├── MaestroProtocol.kt    # Maestro HDLC/Pigweed + Fast Pair RFCOMM
-                    ├── PixelBudsExtensionReceiver.kt
-                    └── PermissionGrantActivity.kt
+    ├── pixel-buds-pro-2/
+    │   └── app/src/main/
+    │       ├── AndroidManifest.xml           # Headless manifest (no MAIN/LAUNCHER)
+    │       ├── res/raw/smart_extension_manifest.json
+    │       └── java/com/diy/automations/ext/pixelbuds/
+    └── pixel-hilight/
+        └── app/src/main/
+            ├── AndroidManifest.xml           # Headless Shizuku UserService manifest
+            ├── aidl/com/diy/automations/ext/hilight/IHiLightController.aidl
+            ├── res/raw/smart_extension_manifest.json
+            └── java/com/diy/automations/ext/hilight/
 ```
 
 ---

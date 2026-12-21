@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <uses-permission android:name="moe.shizuku.manager.permission.API_V23" />
+
+    <queries>
+        <package android:name="moe.shizuku.privileged.api" />
+        <package android:name="com.diy.automations" />
+    </queries>
+
+    <application
+        android:allowBackup="false"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:label="Smart · Pixel HiLight">
+
+        <!-- Shizuku binder provider for UserService & permission callbacks -->
+        <provider
+            android:name="rikka.shizuku.ShizukuProvider"
+            android:authorities="${applicationId}.shizuku"
+            android:enabled="true"
+            android:exported="true"
+            android:multiprocess="false"
+            android:permission="android.permission.INTERACT_ACROSS_USERS_FULL" />
+
+        <!-- Headless translucent activity invoked by Smart to clear FLAG_STOPPED and request Shizuku access -->
+        <activity
+            android:name=".PermissionGrantActivity"
+            android:exported="true"
+            android:excludeFromRecents="true"
+            android:taskAffinity=""
+            android:theme="@android:style/Theme.Translucent.NoTitleBar">
+            <intent-filter>
+                <action android:name="com.diy.automations.extension.ACTION_REQUEST_PERMISSIONS" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <!-- Primary signature-verified Binder IPC endpoint for Smart -->
+        <provider
+            android:name=".HiLightExtensionProvider"
+            android:authorities="com.diy.automations.ext.hilight.smart.extension"
+            android:exported="true" />
+
+        <!-- Discovery-only manifest anchor for Smart Extension API v1 -->
+        <receiver
+            android:name=".HiLightExtensionReceiver"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="com.diy.automations.extension.ACTION_EXECUTE" />
+            </intent-filter>
+            <meta-data
+                android:name="smart.extension.manifest"
+                android:resource="@raw/smart_extension_manifest" />
+        </receiver>
+
+    </application>
+</manifest>
