@@ -5,7 +5,7 @@
 
     <queries>
         <package android:name="moe.shizuku.privileged.api" />
-        <package android:name="com.diy.automations" />
+        <package android:name="com.grimxer0.smart" />
     </queries>
 
     <application
@@ -30,7 +30,7 @@
             android:taskAffinity=""
             android:theme="@android:style/Theme.Translucent.NoTitleBar">
             <intent-filter>
-                <action android:name="com.diy.automations.extension.ACTION_REQUEST_PERMISSIONS" />
+                <action android:name="com.grimxer0.smart.extension.ACTION_REQUEST_PERMISSIONS" />
                 <category android:name="android.intent.category.DEFAULT" />
             </intent-filter>
         </activity>
@@ -38,7 +38,7 @@
         <!-- Primary signature-verified Binder IPC endpoint for Smart -->
         <provider
             android:name=".HiLightExtensionProvider"
-            android:authorities="com.diy.automations.ext.hilight.smart.extension"
+            android:authorities="com.grimxer0.smart.ext.hilight.smart.extension"
             android:exported="true" />
 
         <!-- Discovery-only manifest anchor for Smart Extension API v1 -->
@@ -46,7 +46,7 @@
             android:name=".HiLightExtensionReceiver"
             android:exported="true">
             <intent-filter>
-                <action android:name="com.diy.automations.extension.ACTION_EXECUTE" />
+                <action android:name="com.grimxer0.smart.extension.ACTION_EXECUTE" />
             </intent-filter>
             <meta-data
                 android:name="smart.extension.manifest"

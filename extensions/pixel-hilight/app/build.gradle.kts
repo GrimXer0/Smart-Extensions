@@ -12,12 +12,12 @@ kotlin {
 }
 
 android {
-    namespace = "com.diy.automations.ext.hilight"
+    namespace = "com.grimxer0.smart.ext.hilight"
     compileSdk = 37
     compileSdkMinor = 1
 
     defaultConfig {
-        applicationId = "com.diy.automations.ext.hilight"
+        applicationId = "com.grimxer0.smart.ext.hilight"
         minSdk = 31
         targetSdk = 35
         versionCode = 1

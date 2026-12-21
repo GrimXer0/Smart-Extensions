@@ -12,12 +12,12 @@ kotlin {
 }
 
 android {
-    namespace = "com.diy.automations.ext.pixelbuds"
+    namespace = "com.grimxer0.smart.ext.pixelbuds"
     compileSdk = 37
     compileSdkMinor = 1
 
     defaultConfig {
-        applicationId = "com.diy.automations.ext.pixelbuds"
+        applicationId = "com.grimxer0.smart.ext.pixelbuds"
         minSdk = 26
         targetSdk = 35
         versionCode = 1

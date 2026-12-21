@@ -15,8 +15,8 @@
          "minAndroidSdk" : 26,
          "minApiVersion" : 1,
          "name" : "Pixel Buds Pro 2 Controller",
-         "packageName" : "com.diy.automations.ext.pixelbuds",
-         "sha256" : "5811b1641f1dd6c8aa2f971399bbe519df2e3b603d014837abebe0073c66b33d",
+         "packageName" : "com.grimxer0.smart.ext.pixelbuds",
+         "sha256" : "de1a1a75bd6bc41063c508298ea7cd2306a023573bdff2e78793407bf398e1f3",
          "signerSha256" : "a9224831747136975c2a4e5a55eec613295e6069698f96e4f9a86b2001b2f999",
          "version" : "1.0.0",
          "versionCode" : 1
@@ -36,8 +36,8 @@
          "minAndroidSdk" : 31,
          "minApiVersion" : 1,
          "name" : "Pixel HiLight Controller",
-         "packageName" : "com.diy.automations.ext.hilight",
-         "sha256" : "0b2f17f375bc1fbc136fce9c2281afb63281e70c19ee1315c6811656a0c82c59",
+         "packageName" : "com.grimxer0.smart.ext.hilight",
+         "sha256" : "985d41ad650ae682f711f7df7291de4e520282293b638c9e44a93d856048d476",
          "signerSha256" : "a9224831747136975c2a4e5a55eec613295e6069698f96e4f9a86b2001b2f999",
          "version" : "1.0.0",
          "versionCode" : 1

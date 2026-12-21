@@ -18,21 +18,21 @@
             android:taskAffinity=""
             android:theme="@android:style/Theme.Translucent.NoTitleBar">
             <intent-filter>
-                <action android:name="com.diy.automations.extension.ACTION_REQUEST_PERMISSIONS" />
+                <action android:name="com.grimxer0.smart.extension.ACTION_REQUEST_PERMISSIONS" />
                 <category android:name="android.intent.category.DEFAULT" />
             </intent-filter>
         </activity>
 
         <provider
             android:name=".PixelBudsExtensionProvider"
-            android:authorities="com.diy.automations.ext.pixelbuds.smart.extension"
+            android:authorities="com.grimxer0.smart.ext.pixelbuds.smart.extension"
             android:exported="true" />
 
         <receiver
             android:name=".PixelBudsExtensionReceiver"
             android:exported="true">
             <intent-filter>
-                <action android:name="com.diy.automations.extension.ACTION_EXECUTE" />
+                <action android:name="com.grimxer0.smart.extension.ACTION_EXECUTE" />
             </intent-filter>
             <meta-data
                 android:name="smart.extension.manifest"

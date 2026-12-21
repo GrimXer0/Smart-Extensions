@@ -60,13 +60,13 @@ Every extension is **versioned independently** and declares its own Smart Extens
     │   └── app/src/main/
     │       ├── AndroidManifest.xml           # Headless manifest (no MAIN/LAUNCHER)
     │       ├── res/raw/smart_extension_manifest.json
-    │       └── java/com/diy/automations/ext/pixelbuds/
+    │       └── java/com/grimxer0/smart/ext/pixelbuds/
     └── pixel-hilight/
         └── app/src/main/
             ├── AndroidManifest.xml           # Headless Shizuku UserService manifest
-            ├── aidl/com/diy/automations/ext/hilight/IHiLightController.aidl
+            ├── aidl/com/grimxer0/smart/ext/hilight/IHiLightController.aidl
             ├── res/raw/smart_extension_manifest.json
-            └── java/com/diy/automations/ext/hilight/
+            └── java/com/grimxer0/smart/ext/hilight/
 ```
 
 ---
