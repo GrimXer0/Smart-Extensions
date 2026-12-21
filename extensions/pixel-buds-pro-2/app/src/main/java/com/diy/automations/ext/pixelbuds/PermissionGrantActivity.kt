@@ -12,13 +12,25 @@ import android.provider.Settings
 /**
  * Headless, translucent activity with no UI and no launcher icon.
  * Launched by Smart only when the user needs to grant Android runtime permissions directly
- * over Smart without Shizuku/Root. Finishes immediately once the system dialog resolves.
+ * over Smart without Shizuku/Root, or silently clear Android 15+ `FLAG_STOPPED` (`wake_only`).
  */
 class PermissionGrantActivity : Activity() {
     private var requestedAtMs: Long = 0L
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+
+        // On Android 14+, verify the launching app is official signature-matched Smart
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
+            val launcherPkg = launchedFromPackage
+            if (launcherPkg != SMART_HOST_PACKAGE ||
+                packageManager.checkSignatures(packageName, SMART_HOST_PACKAGE) != PackageManager.SIGNATURE_MATCH
+            ) {
+                setResult(RESULT_CANCELED)
+                finishSilently()
+                return
+            }
+        }
 
         // When invoked purely to clear Android 15+ FLAG_STOPPED, finish silently on the first frame
         if (intent?.getBooleanExtra("wake_only", false) == true) {
@@ -27,8 +39,10 @@ class PermissionGrantActivity : Activity() {
             return
         }
 
+        val allowed = defaultRequiredPermissions().toSet()
         val requested = intent?.getStringArrayExtra("permissions")
-            ?.filter { it.isNotBlank() }
+            ?.filter { it in allowed }
+            ?.distinct()
             ?.ifEmpty { null }
             ?: defaultRequiredPermissions()
 
@@ -63,14 +77,16 @@ class PermissionGrantActivity : Activity() {
         val allGranted = grantResults.isNotEmpty() && grantResults.all { it == PackageManager.PERMISSION_GRANTED }
         if (allGranted) {
             setResult(RESULT_OK)
-            finish()
+            finishSilently()
             return
         }
 
-        // If Android auto-denied instantly ("Don't ask again"), open App Info so the user can toggle it
+        // Only open App Info fallback if legitimate declared permissions were permanently auto-denied
+        val allowed = defaultRequiredPermissions().toSet()
         val elapsed = System.currentTimeMillis() - requestedAtMs
-        val canAskAgain = permissions.any { shouldShowRequestPermissionRationale(it) }
-        if (!canAskAgain && elapsed < 350L) {
+        val validPermissions = permissions.filter { it in allowed }
+        val canAskAgain = validPermissions.any { shouldShowRequestPermissionRationale(it) }
+        if (validPermissions.isNotEmpty() && !canAskAgain && elapsed < 350L) {
             runCatching {
                 startActivity(
                     Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:$packageName")),
@@ -78,7 +94,7 @@ class PermissionGrantActivity : Activity() {
             }
         }
         setResult(RESULT_CANCELED)
-        finish()
+        finishSilently()
     }
 
     private fun defaultRequiredPermissions(): List<String> =
@@ -90,5 +106,6 @@ class PermissionGrantActivity : Activity() {
 
     companion object {
         private const val REQ_CODE = 4041
+        private const val SMART_HOST_PACKAGE = "com.diy.automations"
     }
 }

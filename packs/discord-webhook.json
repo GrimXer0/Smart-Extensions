@@ -1,8 +1,8 @@
 {
   "id": "discord-webhook",
   "name": "Discord Webhook",
-  "version": "1.1.0",
-  "versionCode": 3,
+  "version": "1.0.0",
+  "versionCode": 1,
   "minApiVersion": 1,
   "author": "GrimXer0",
   "description": "Post messages and automation alerts straight to any Discord channel via webhook. Set your encrypted Webhook URL once in Installed → Configure.",

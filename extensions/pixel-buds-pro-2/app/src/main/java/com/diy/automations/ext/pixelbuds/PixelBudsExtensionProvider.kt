@@ -2,6 +2,7 @@ package com.diy.automations.ext.pixelbuds
 
 import android.content.ContentProvider
 import android.content.ContentValues
+import android.content.pm.PackageManager
 import android.database.Cursor
 import android.net.Uri
 import android.os.Bundle
@@ -9,24 +10,25 @@ import android.os.Bundle
 /**
  * Primary synchronous Binder IPC endpoint for Smart (`content://com.diy.automations.ext.pixelbuds.smart.extension`).
  *
- * Advantages over `BroadcastReceiver.goAsync()` on Android 14/15/16:
- * - Kernel-verified `callingPackage` (`com.diy.automations`) via Android Binder UID
- * - Runs on a Binder worker thread with no 10-second BroadcastReceiver ANR/kill timeout
- * - Inherits Smart's foreground/FGS process priority (`oom_adj`) so Bluetooth RFCOMM sockets
- *   are not throttled or frozen by CachedAppOptimizer
+ * Security:
+ * - Verifies BOTH kernel-authenticated `callingPackage == "com.diy.automations"` AND cryptographic
+ *   signing-certificate equality (`PackageManager.SIGNATURE_MATCH`) with this official plugin.
  */
 class PixelBudsExtensionProvider : ContentProvider() {
     override fun onCreate(): Boolean = true
 
     override fun call(method: String, arg: String?, extras: Bundle?): Bundle {
-        if (callingPackage != SMART_HOST_PACKAGE) {
-            throw SecurityException("Unauthorized caller: $callingPackage")
-        }
         val ctx = context?.applicationContext
             ?: return Bundle().apply {
                 putBoolean("ok", false)
                 putString("message", "Extension context unavailable")
             }
+        val pm = ctx.packageManager
+        if (callingPackage != SMART_HOST_PACKAGE ||
+            pm.checkSignatures(ctx.packageName, SMART_HOST_PACKAGE) != PackageManager.SIGNATURE_MATCH
+        ) {
+            throw SecurityException("Unauthorized caller: $callingPackage")
+        }
 
         return when (method) {
             "ping" -> Bundle().apply {

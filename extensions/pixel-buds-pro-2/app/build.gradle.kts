@@ -1,3 +1,4 @@
+import java.util.Properties
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
 plugins {
@@ -19,15 +20,47 @@ android {
         applicationId = "com.diy.automations.ext.pixelbuds"
         minSdk = 26
         targetSdk = 35
-        versionCode = 6
-        versionName = "1.2.1"
+        versionCode = 1
+        versionName = "1.0.0"
+    }
+
+    signingConfigs {
+        val envKs = System.getenv("SMART_KEYSTORE_PATH")
+        val propsFile = file("${System.getProperty("user.home")}/keystores/smart-release.properties")
+        when {
+            !envKs.isNullOrBlank() && file(envKs).exists() -> {
+                create("release") {
+                    storeFile = file(envKs)
+                    storePassword = System.getenv("SMART_KEYSTORE_PASSWORD") ?: ""
+                    keyAlias = System.getenv("SMART_KEY_ALIAS") ?: "smart_release"
+                    keyPassword = System.getenv("SMART_KEY_PASSWORD") ?: storePassword
+                }
+            }
+            propsFile.exists() -> {
+                val p = Properties().apply { propsFile.inputStream().use { load(it) } }
+                val ksFile = file(p.getProperty("storeFile", ""))
+                if (ksFile.exists()) {
+                    create("release") {
+                        storeFile = ksFile
+                        storePassword = p.getProperty("storePassword", "")
+                        keyAlias = p.getProperty("keyAlias", "smart_release")
+                        keyPassword = p.getProperty("keyPassword", storePassword)
+                    }
+                }
+            }
+        }
     }
 
     buildTypes {
         release {
             isMinifyEnabled = true
             isShrinkResources = true
-            signingConfig = signingConfigs.getByName("debug")
+            signingConfig = signingConfigs.findByName("release")
+                ?: if (project.findProperty("allowDebugReleaseSigning")?.toString().equals("true", ignoreCase = true)) {
+                    signingConfigs.getByName("debug")
+                } else {
+                    null
+                }
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro",

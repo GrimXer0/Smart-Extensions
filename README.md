@@ -24,20 +24,20 @@ Every extension is **versioned independently** and declares its own Smart Extens
 
 | Extension | ID | Kind | Version | Requirements | Capabilities | Highlights |
 | --- | --- | --- | --- | --- | --- | --- |
-| **Pixel Buds Pro 2 Controller** | `pixel-buds-pro-2` | Headless APK | `v1.2.1` (`6`) | API `v1+` · Android `8.0+` | `BLUETOOTH`, `APK` | Headless Maestro + Fast Pair RFCOMM control (ANC / Aware / Adaptive / Off, Conversation Detection, In-Ear Detection, Head Gestures, Multipoint, Touch Controls, Volume EQ, Mono Audio, 5-Band EQ, declared Battery/ANC variables, Binder ContentProvider IPC, transport caching, in-app diagnostics) |
-| **Pixel Tweaks Pack** | `pixel-tweaks` | JSON Pack | `v1.2.0` (`4`) | API `v1+` · Android `12+` | `SHIZUKU` | 17 Pixel-exclusive controls: Charging Optimization (Adaptive / 80% Limit / Off), Comfort View (Pixel 10+), Quick Tap (toggle, action & stronger taps), Lock Screen Clock Styles (10 faces), Double-Line Clock, Flip to Shhh, Screen Attention, Screen Protector Mode, Adaptive Connectivity, Adaptive Tone, Color Profile, Live Caption, Flip Camera Double-Twist, Glanceable Hub, Open Now Playing History |
-| **Power User Tweaks** | `power-user-tweaks` | JSON Pack | `v1.0.1` (`2`) | API `v1+` · Android `8.0+` | `SHIZUKU` | Universal Android tweaks: Refresh Rate, Animation Scale, Stay Awake While Charging, Show Taps, Private DNS, Freeze/Unfreeze App, Force-Stop App, Set Default Launcher |
-| **Home Assistant** | `home-assistant` | JSON Pack | `v1.1.0` (`3`) | API `v1+` | `HTTP` | Call HA services & read entity states into `{{ha_state}}` with shared encrypted `config` (`base_url` + Keystore-encrypted Long-Lived Access Token) |
-| **Discord Webhook** | `discord-webhook` | JSON Pack | `v1.1.0` (`3`) | API `v1+` | `HTTP` | Post `{{variable}}`-templated messages using a Keystore-encrypted shared webhook URL |
-| **ntfy Push Alerts** | `ntfy-push` | JSON Pack | `v1.1.0` (`3`) | API `v1+` | `HTTP` | Push alerts to `ntfy.sh` or self-hosted servers with shared server URL & optional encrypted Bearer token |
-| **Ollama / Local LLM** | `ollama-prompt` | JSON Pack | `v1.1.0` (`3`) | API `v1+` | `HTTP` | Prompt a local Ollama server with Smart `{{variables}}` into `{{ollama_reply}}` using a shared server URL |
+| **Pixel Buds Pro 2 Controller** | `pixel-buds-pro-2` | Headless APK | `v1.0.0` (`1`) | API `v1+` · Android `8.0+` | `BLUETOOTH`, `APK` | Headless Maestro + Fast Pair RFCOMM control (ANC / Aware / Adaptive / Off, Conversation Detection, In-Ear Detection, Head Gestures, Multipoint, Touch Controls, Volume EQ, Mono Audio, 5-Band EQ, declared Battery/ANC variables, Binder ContentProvider IPC, transport caching, in-app diagnostics) |
+| **Pixel Tweaks Pack** | `pixel-tweaks` | JSON Pack | `v1.0.0` (`1`) | API `v1+` · Android `12+` | `SHIZUKU` | 17 Pixel-exclusive controls: Charging Optimization (Adaptive / 80% Limit / Off), Comfort View (Pixel 10+), Quick Tap (toggle, action & stronger taps), Lock Screen Clock Styles (10 faces), Double-Line Clock, Flip to Shhh, Screen Attention, Screen Protector Mode, Adaptive Connectivity, Adaptive Tone, Color Profile, Live Caption, Flip Camera Double-Twist, Glanceable Hub, Open Now Playing History |
+| **Power User Tweaks** | `power-user-tweaks` | JSON Pack | `v1.0.0` (`1`) | API `v1+` · Android `8.0+` | `SHIZUKU` | Universal Android tweaks: Refresh Rate, Animation Scale, Stay Awake While Charging, Show Taps, Private DNS, Freeze/Unfreeze App, Force-Stop App, Set Default Launcher |
+| **Home Assistant** | `home-assistant` | JSON Pack | `v1.0.0` (`1`) | API `v1+` | `HTTP` | Call HA services & read entity states into `{{ha_state}}` with shared encrypted `config` (`base_url` + Keystore-encrypted Long-Lived Access Token) |
+| **Discord Webhook** | `discord-webhook` | JSON Pack | `v1.0.0` (`1`) | API `v1+` | `HTTP` | Post `{{variable}}`-templated messages using a Keystore-encrypted shared webhook URL |
+| **ntfy Push Alerts** | `ntfy-push` | JSON Pack | `v1.0.0` (`1`) | API `v1+` | `HTTP` | Push alerts to `ntfy.sh` or self-hosted servers with shared server URL & optional encrypted Bearer token |
+| **Ollama / Local LLM** | `ollama-prompt` | JSON Pack | `v1.0.0` (`1`) | API `v1+` | `HTTP` | Prompt a local Ollama server with Smart `{{variables}}` into `{{ollama_reply}}` using a shared server URL |
 
 ---
 
 ## Versioning & Security Policy
 
 - **Independent per-extension versions**: Each extension tracks its own `version` (SemVer) and monotonically increasing `versionCode` in both its manifest and [index.json](index.json). Updating one extension never bumps unrelated extensions.
-- **Per-extension APK release tags**: Native APK extensions publish releases tagged `<extension-id>-v<version>` (for example, [`pixel-buds-pro-2-v1.2.1`](https://github.com/GrimXer0/Smart-Extensions/releases/tag/pixel-buds-pro-2-v1.2.1)).
+- **Per-extension APK release tags**: Native APK extensions publish releases tagged `<extension-id>-v<version>` (for example, [`pixel-buds-pro-2-v1.0.0`](https://github.com/GrimXer0/Smart-Extensions/releases/tag/pixel-buds-pro-2-v1.0.0)).
 - **Integrity & Signing**: Every official entry includes an exact `sha256` checksum, and official Native APKs pin their signing certificate (`signerSha256`).
 
 ---

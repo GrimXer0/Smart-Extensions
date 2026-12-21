@@ -4,3 +4,7 @@ build/
 *.apk
 local.properties
 .idea/
+*.jks
+*.keystore
+*.p12
+*release.properties
